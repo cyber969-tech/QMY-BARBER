@@ -1,0 +1,95 @@
+body {
+    isolation: isolate;
+    min-height: 100vh;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at 18% 12%, #b6812638, transparent 48%),
+                radial-gradient(ellipse at 86% 70%, #97712a28, transparent 52%);
+    animation: qmyy-glow 8s ease-in-out infinite alternate;
+}
+
+.hero {
+    background: radial-gradient(ellipse at 72% 46%, #b6812638, transparent 55%),
+                linear-gradient(135deg, #0b0a09, #1b140b 60%, #080808);
+    position: relative;
+    isolation: isolate;
+}
+
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image: radial-gradient(circle, #d9a94e66 1px, transparent 2px),
+                      radial-gradient(circle, #f8d68944 1px, transparent 2px);
+    background-size: 83px 71px, 137px 113px;
+    animation: qmyy-specks 20s linear infinite alternate;
+    mask-image: linear-gradient(90deg, transparent, #000 65%);
+}
+
+.hero h1 {
+    text-shadow: 0 8px 28px #0009;
+}
+
+.hero-logo {
+    filter: drop-shadow(0 0 28px #d7a54744);
+}
+
+.service-card, .barber-card, .qmyy-why-card {
+    border-color: #ad864748;
+    box-shadow: 0 12px 38px #0005;
+    transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.qmyy-sound {
+    position: fixed;
+    inset: auto max(12px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) auto;
+    z-index: 90;
+    padding: 8px 12px;
+    border: 1px solid #9d793d;
+    border-radius: 999px;
+    background: #17120b;
+    color: #f3d38a;
+    font: 600 12px/1.4 system-ui, sans-serif;
+    cursor: pointer;
+}
+
+.qmyy-sound:focus-visible {
+    outline: 2px solid #f3d38a;
+    outline-offset: 3px;
+}
+
+@media (hover: hover) {
+    .service-card:hover, .barber-card:hover, .qmyy-why-card:hover {
+        transform: translateY(-4px);
+        border-color: #d0a353;
+        box-shadow: 0 14px 42px #0008;
+    }
+
+    .gold-button:hover, .nav-button:hover, .outline-button:hover {
+        box-shadow: 0 0 22px #e1ac484d;
+    }
+}
+
+@keyframes qmyy-glow {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+@keyframes qmyy-specks {
+    from { background-position: 0 0, 30px 35px; opacity: .35; }
+    to { background-position: 26px -30px, 3px 5px; opacity: .75; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::after, .hero::before { animation: none; }
+    .service-card, .barber-card, .qmyy-why-card { transition: none; }
+    .service-card:hover, .barber-card:hover, .qmyy-why-card:hover { transform: none; }
+}

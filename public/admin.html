@@ -1,0 +1,3686 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Admin Dashboard | QMYY BARBER</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+    <style>
+
+        /* =====================================================
+           ADMIN
+        ===================================================== */
+
+        .admin-page {
+            max-width: 1250px;
+            margin: auto;
+            padding: 100px 30px 80px;
+        }
+
+
+        .admin-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+
+        .admin-header span {
+            color: #dcb52f;
+            letter-spacing: 5px;
+            font-size: 12px;
+        }
+
+
+        .admin-header h1 {
+            font-size: 60px;
+            margin: 22px 0 15px;
+            color: #fff;
+            line-height: 1;
+        }
+
+
+        .admin-header p {
+            color: #888;
+        }
+
+
+        /* =====================================================
+           NAV
+        ===================================================== */
+
+        .admin-nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+
+        .logout-btn {
+            border: 1px solid #ff4e4e;
+            background: transparent;
+            color: #ff4e4e;
+            padding: 13px 22px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+
+        .logout-btn:hover {
+            background: #ff4e4e;
+            color: #111;
+        }
+
+
+        /* =====================================================
+           STATISTICS
+        ===================================================== */
+
+        .admin-stats {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            border-top: 1px solid #292929;
+            border-bottom: 1px solid #292929;
+            margin-bottom: 55px;
+        }
+
+
+        .stat-card {
+            padding: 25px 20px;
+            border-right: 1px solid #292929;
+        }
+
+
+        .stat-card:last-child {
+            border-right: none;
+        }
+
+
+        .stat-card span {
+            display: block;
+            color: #777;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+
+        .stat-card strong {
+            color: #dcb52f;
+            font-size: 32px;
+        }
+
+
+        .sales-stat strong {
+            font-size: 25px;
+        }
+
+
+        /* =====================================================
+           SECTION
+        ===================================================== */
+
+        .dashboard-section {
+            margin-bottom: 60px;
+        }
+
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            margin-bottom: 25px;
+        }
+
+
+        .section-heading span {
+            color: #dcb52f;
+            font-size: 11px;
+            letter-spacing: 4px;
+        }
+
+
+        .section-heading h2 {
+            color: #fff;
+            font-size: 30px;
+            margin: 10px 0 0;
+        }
+
+
+        .section-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+
+        .gold-btn,
+        .dark-btn,
+        .danger-btn {
+            padding: 13px 20px;
+            cursor: pointer;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+
+        .gold-btn {
+            background: #dcb52f;
+            color: #111;
+            border: 1px solid #dcb52f;
+        }
+
+
+        .gold-btn:hover {
+            background: #f0cd43;
+        }
+
+
+        .dark-btn {
+            background: transparent;
+            color: #fff;
+            border: 1px solid #555;
+        }
+
+
+        .dark-btn:hover {
+            border-color: #fff;
+        }
+
+
+        .danger-btn {
+            background: transparent;
+            color: #ff5c5c;
+            border: 1px solid #ff5c5c;
+        }
+
+
+        .danger-btn:hover {
+            background: #ff5c5c;
+            color: #111;
+        }
+
+
+        /* =====================================================
+           UPCOMING
+        ===================================================== */
+
+        .upcoming-list {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+
+        .upcoming-card {
+            background: #111;
+            border: 1px solid #292929;
+            padding: 22px;
+            position: relative;
+        }
+
+
+        .upcoming-card.today {
+            border-color: #dcb52f;
+        }
+
+
+        .upcoming-date {
+            color: #dcb52f;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+
+        .upcoming-time {
+            color: #fff;
+            font-size: 27px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+
+        .upcoming-name {
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+
+        .upcoming-detail {
+            color: #888;
+            font-size: 12px;
+            margin-top: 8px;
+            line-height: 1.6;
+        }
+
+
+        .upcoming-id {
+            color: #666;
+            font-size: 10px;
+            margin-top: 15px;
+        }
+
+
+        /* =====================================================
+           CHART GRID
+        ===================================================== */
+
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+
+        .chart-box {
+            background: #111;
+            border: 1px solid #292929;
+            padding: 25px;
+        }
+
+
+        .chart-box h3 {
+            color: #fff;
+            font-size: 15px;
+            margin: 0 0 25px;
+            letter-spacing: 1px;
+        }
+
+
+        .bar-row {
+            margin-bottom: 18px;
+        }
+
+
+        .bar-label {
+            display: flex;
+            justify-content: space-between;
+            color: #aaa;
+            font-size: 11px;
+            margin-bottom: 7px;
+        }
+
+
+        .bar-track {
+            width: 100%;
+            height: 9px;
+            background: #222;
+        }
+
+
+        .bar-fill {
+            height: 100%;
+            background: #dcb52f;
+            width: 0;
+            transition: width .5s ease;
+        }
+
+
+        .bar-fill.green {
+            background: #35c978;
+        }
+
+
+        .bar-fill.red {
+            background: #ff5c5c;
+        }
+
+
+        .bar-fill.blue {
+            background: #5aa9ff;
+        }
+
+
+        .empty-chart {
+            color: #666;
+            font-size: 12px;
+            padding: 15px 0;
+        }
+
+
+        /* =====================================================
+           PENDING
+        ===================================================== */
+
+        .pending-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+
+        .pending-card {
+            background: #111;
+            border: 1px solid #dcb52f;
+            padding: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+
+        .pending-main strong {
+            color: #fff;
+            font-size: 17px;
+        }
+
+
+        .pending-main p {
+            color: #888;
+            font-size: 12px;
+            margin: 8px 0 0;
+        }
+
+
+        .pending-actions {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+
+
+        /* =====================================================
+           SEARCH / FILTER
+        ===================================================== */
+
+        .record-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+
+        .record-search {
+            flex: 1;
+            background: #111;
+            border: 1px solid #333;
+            color: #fff;
+            padding: 15px;
+            outline: none;
+        }
+
+
+        .record-search:focus {
+            border-color: #dcb52f;
+        }
+
+
+        .record-filter {
+            background: #111;
+            color: #fff;
+            border: 1px solid #333;
+            padding: 15px;
+            outline: none;
+        }
+
+
+        /* =====================================================
+           BOOKINGS
+        ===================================================== */
+
+        .booking-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+
+        .booking-card {
+            border: 1px solid #292929;
+            background: #111;
+        }
+
+
+        .booking-top {
+            padding: 22px 25px;
+            border-bottom: 1px solid #292929;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+
+        .booking-id {
+            color: #dcb52f;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+
+        .customer-name {
+            color: #fff;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+
+        .status {
+            padding: 8px 14px;
+            border: 1px solid #dcb52f;
+            color: #dcb52f;
+            font-size: 10px;
+            letter-spacing: 2px;
+        }
+
+
+        .status.approved {
+            color: #45d483;
+            border-color: #45d483;
+        }
+
+
+        .status.rejected,
+        .status.cancelled {
+            color: #ff5c5c;
+            border-color: #ff5c5c;
+        }
+
+
+        .booking-info-grid {
+            display: grid;
+            grid-template-columns: repeat(6, 1fr);
+            padding: 22px 25px;
+            gap: 18px;
+        }
+
+
+        .info-item span {
+            display: block;
+            color: #666;
+            font-size: 9px;
+            letter-spacing: 2px;
+            margin-bottom: 7px;
+        }
+
+
+        .info-item strong {
+            color: #fff;
+            font-size: 13px;
+        }
+
+
+        .booking-actions {
+            padding: 18px 25px;
+            border-top: 1px solid #292929;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+
+        .action-btn {
+            padding: 11px 18px;
+            cursor: pointer;
+            font-size: 10px;
+            letter-spacing: 1px;
+            font-weight: bold;
+            background: transparent;
+        }
+
+
+        .view-btn {
+            border: 1px solid #fff;
+            color: #fff;
+        }
+
+
+        .approve-btn {
+            border: 1px solid #35c978;
+            color: #35c978;
+        }
+
+
+        .reject-btn {
+            border: 1px solid #ff4e4e;
+            color: #ff4e4e;
+        }
+
+
+        .archive-btn {
+            border: 1px solid #777;
+            color: #aaa;
+        }
+
+
+        .view-btn:hover {
+            background: #fff;
+            color: #111;
+        }
+
+
+        .approve-btn:hover {
+            background: #35c978;
+            color: #111;
+        }
+
+
+        .reject-btn:hover {
+            background: #ff4e4e;
+            color: #111;
+        }
+
+
+        .archive-btn:hover {
+            background: #777;
+            color: #111;
+        }
+
+        .delete-btn {
+            border: 1px solid #ff2f2f;
+            color: #ff2f2f;
+        }
+
+        .delete-btn:hover {
+            background: #ff2f2f;
+            color: #111;
+        }
+
+
+        /* =====================================================
+           MESSAGE
+        ===================================================== */
+
+        .admin-message {
+            margin-bottom: 20px;
+            padding: 14px 18px;
+            display: none;
+            border: 1px solid #dcb52f;
+            color: #dcb52f;
+        }
+
+
+        /* =====================================================
+           EMPTY
+        ===================================================== */
+
+        .empty-box {
+            border: 1px solid #292929;
+            padding: 55px 25px;
+            text-align: center;
+            color: #666;
+        }
+
+
+        /* =====================================================
+           MODAL
+        ===================================================== */
+
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,.88);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            padding: 25px;
+        }
+
+
+        .modal.active {
+            display: flex;
+        }
+
+
+        .modal-box {
+            background: #111;
+            border: 1px solid #333;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            overflow: auto;
+            padding: 30px;
+            position: relative;
+        }
+
+
+        .modal-box h3 {
+            color: #fff;
+            margin-top: 0;
+        }
+
+
+        .close-modal {
+            position: absolute;
+            top: 12px;
+            right: 16px;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+        }
+
+
+        .receipt-image {
+            max-width: 100%;
+            display: block;
+            margin: 25px auto 0;
+        }
+
+
+        .receipt-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #dcb52f;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 1100px) {
+
+            .admin-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .booking-info-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .upcoming-list {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+
+        @media (max-width: 750px) {
+
+            .admin-page {
+                padding: 70px 18px;
+            }
+
+            .admin-header h1 {
+                font-size: 38px;
+            }
+
+            .admin-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .upcoming-list {
+                grid-template-columns: 1fr;
+            }
+
+            .section-heading {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .record-controls {
+                flex-direction: column;
+            }
+
+            .pending-card {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .admin-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .booking-info-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .booking-top {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+
+        }
+
+        .logo-image {
+            width: 46px;
+            height: 46px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .footer-logo-image {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="/qmyy-premium.css?v=3">
+    <link rel="stylesheet" href="/qmyy-refinement.css?v=8">
+    <script src="/qmyy-language.js?v=8"></script>
+    <script defer src="/qmyy-premium.js?v=3"></script>
+    <script defer src="/qmyy-campaign.js?v=6"></script>
+    <script defer src="/qmyy-jsqr.js?v=1.4.0"></script>
+    <script defer src="/qmyy-qr-scanner.js?v=7"></script>
+    <script defer src="/qmyy-admin-arrival.js?v=6"></script>
+    <script defer src="/qmyy-data-reset.js?v=8"></script>
+    <script defer src="/qmyy-booking-verify.js?v=7"></script>
+</head>
+
+
+<body data-qmyy-page="admin">
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+    <a href="/" class="logo">
+
+       <img
+    src="/uploads/qmyy-logo.png"
+    alt="QMYY BARBER"
+    class="logo-image"
+
+        <div class="logo-text">
+
+            <strong>
+                QMYY
+            </strong>
+
+            <span>
+                BARBER
+            </span>
+
+        </div>
+
+    </a>
+
+
+    <nav>
+
+        <a href="/">
+            Home
+        </a>
+
+        <a href="/#services">
+            Services
+        </a>
+
+        <a href="/#barbers">
+            Barbers
+        </a>
+
+        <a href="/#about">
+            About
+        </a>
+
+        <a href="/#contact">
+            Contact
+        </a>
+
+    </nav>
+
+
+    <div class="admin-nav-actions">
+
+        <a
+            href="/booking.html"
+            class="nav-button"
+        >
+            BOOK NOW
+        </a>
+
+        <button
+            class="logout-btn"
+            onclick="logoutAdmin()"
+        >
+            LOGOUT
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<main class="admin-page">
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<section class="admin-header">
+
+    <span>
+        QMYY BARBER
+    </span>
+
+    <h1>
+        ADMIN DASHBOARD
+    </h1>
+
+    <p>
+        Manage bookings, appointments, payments and records.
+    </p>
+    <a class="gold-btn campaign-jump" href="#verify-booking">Verify a booking</a>
+    <a class="gold-btn campaign-jump" href="#email-campaign">Email campaigns</a>
+
+</section>
+
+
+
+<!-- =====================================================
+     STATISTICS
+===================================================== -->
+
+
+
+<section class="admin-stats">
+
+    <div class="stat-card">
+
+        <span>
+            TOTAL BOOKINGS
+        </span>
+
+        <strong id="totalBookings">
+            0
+        </strong>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span>
+            PENDING
+        </span>
+
+        <strong id="pendingBookings">
+            0
+        </strong>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span>
+            APPROVED
+        </span>
+
+        <strong id="approvedBookings">
+            0
+        </strong>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span>
+            REJECTED
+        </span>
+
+        <strong id="rejectedBookings">
+            0
+        </strong>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <span>
+            CANCELLED
+        </span>
+
+        <strong id="cancelledBookings">
+            0
+        </strong>
+
+    </div>
+
+
+    <div class="stat-card sales-stat">
+
+        <span>
+            TOTAL SALES
+        </span>
+
+        <strong id="totalSales">
+            RM0.00
+        </strong>
+
+    </div>
+    <div class="stat-card sales-stat">
+        <span>Sales this month</span>
+        <strong id="monthSales">RM0.00</strong>
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     UPCOMING BOOKINGS
+===================================================== -->
+
+<section class="dashboard-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span>
+                APPOINTMENTS
+            </span>
+
+            <h2>
+                UPCOMING BOOKINGS
+            </h2>
+
+        </div>
+
+        <button
+            class="gold-btn"
+            onclick="loadBookings()"
+        >
+            REFRESH
+        </button>
+
+    </div>
+
+
+    <div
+        id="upcomingList"
+        class="upcoming-list"
+    >
+
+        <div class="empty-box">
+            Loading upcoming bookings...
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CHARTS
+===================================================== -->
+
+<section class="dashboard-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span>
+                ANALYTICS
+            </span>
+
+            <h2>
+                BUSINESS OVERVIEW
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="charts-grid">
+
+
+        <!-- STATUS -->
+
+        <div class="chart-box">
+
+            <h3>
+                BOOKING STATUS
+            </h3>
+
+            <div id="statusChart"></div>
+
+        </div>
+
+
+        <!-- SERVICES -->
+
+        <div class="chart-box">
+
+            <h3>
+                POPULAR SERVICES
+            </h3>
+
+            <div id="serviceChart"></div>
+
+        </div>
+
+
+        <!-- BARBERS -->
+
+        <div class="chart-box">
+
+            <h3>
+                BARBER BOOKINGS
+            </h3>
+
+            <div id="barberChart"></div>
+
+        </div>
+
+
+        <!-- SALES -->
+
+        <div class="chart-box">
+
+            <h3>
+                SALES BY SERVICE
+            </h3>
+
+            <div id="salesChart"></div>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     PENDING APPROVAL
+===================================================== -->
+
+<section class="dashboard-section">
+
+    <div class="section-heading">
+
+        <div>
+
+            <span>
+                PAYMENT REVIEW
+            </span>
+
+            <h2>
+                PENDING APPROVAL
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div
+        id="pendingList"
+        class="pending-list"
+    >
+
+        <div class="empty-box">
+            No pending bookings.
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     RECORDS
+===================================================== -->
+
+<section class="dashboard-section">
+
+
+    <div class="section-heading">
+
+        <div>
+
+            <span>
+                HISTORY
+            </span>
+
+            <h2>
+                BOOKING RECORDS
+            </h2>
+
+        </div>
+
+
+        <div class="section-actions">
+
+            <button
+                class="danger-btn"
+                onclick="clearCompleted()"
+            >
+                CLEAR COMPLETED
+            </button>
+
+            <button
+                class="gold-btn"
+                onclick="loadBookings()"
+            >
+                REFRESH
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <div
+        id="adminMessage"
+        class="admin-message"
+    ></div>
+
+
+    <div class="record-controls">
+
+        <input
+            id="recordSearch"
+            class="record-search"
+            type="text"
+            placeholder="Search Booking ID, customer, phone..."
+            oninput="renderRecords()"
+        >
+
+
+        <select
+            id="recordFilter"
+            class="record-filter"
+            onchange="renderRecords()"
+        >
+
+            <option value="ALL">
+                ALL STATUS
+            </option>
+
+            <option value="PENDING">
+                PENDING
+            </option>
+
+            <option value="APPROVED">
+                APPROVED
+            </option>
+
+            <option value="REJECTED">
+                REJECTED
+            </option>
+
+            <option value="CANCELLED">
+                CANCELLED
+            </option>
+
+        </select>
+
+    </div>
+
+
+    <div
+        id="bookingList"
+        class="booking-list"
+    >
+
+        <div class="empty-box">
+            Loading bookings...
+        </div>
+
+    </div>
+
+
+</section>
+
+
+<section class="dashboard-section qmyy-verification" id="verify-booking">
+    <div class="section-heading">
+        <div>
+            <h2>Verify a booking</h2>
+            <p>Scan the customer's receipt QR or look up the booking ID. Check the current status before confirming payment.</p>
+        </div>
+    </div>
+    <div class="verify-controls">
+        <button type="button" class="gold-btn" id="startBookingCamera">Scan booking QR</button>
+        <label class="action-btn" for="bookingQrImage">Upload QR image</label>
+        <input type="file" id="bookingQrImage" accept="image/*">
+        <button type="button" class="action-btn" id="stopBookingCamera" hidden>Stop camera</button>
+    </div>
+    <video id="bookingCamera" muted playsinline hidden></video>
+    <form id="manualBookingLookup" class="verify-controls">
+        <label for="manualBookingId">BOOKING ID</label>
+        <input id="manualBookingId" type="search" maxlength="50" required>
+        <button class="action-btn" type="submit">Find booking</button>
+    </form>
+    <p id="verificationFeedback" role="status"></p>
+    <section id="verificationResult" class="verify-result" hidden>
+        <dl id="verificationDetails"></dl>
+        <div class="verify-controls">
+            <button id="verificationProof" class="action-btn" type="button" hidden>VIEW RECEIPT</button>
+            <a class="action-btn" href="#" data-admin-receipt="pdf" hidden>Download PDF</a>
+            <a class="action-btn" href="#" data-admin-receipt="image" hidden>Download image</a>
+            <button id="verificationApprove" class="gold-btn" type="button" hidden>Verify payment &amp; approve</button>
+            <button id="verificationArrival" class="gold-btn" type="button" hidden>Confirm arrival</button>
+        </div>
+    </section>
+</section>
+
+<section class="dashboard-section qmyy-campaign" id="email-campaign">
+    <div class="section-heading">
+        <div>
+            <h2>Email campaigns</h2>
+            <p>Send a promotion, opening-hours update or shop announcement.</p>
+        </div>
+    </div>
+    <form id="emailCampaignForm">
+        <label for="campaignTemplate">Start with a template</label>
+        <select id="campaignTemplate">
+            <option value="">Write my own message</option>
+            <option value="promotion">Promotion</option>
+            <option value="hours">Opening-hours update</option>
+            <option value="announcement">Shop announcement</option>
+        </select>
+<fieldset>
+    <legend>Choose from bookings</legend>
+    <label for="campaignContactSearch">Search name, email or booking ID</label>
+    <input id="campaignContactSearch" type="search" autocomplete="off">
+    <p id="campaignContactHint"></p>
+    <ul id="campaignContacts"></ul>
+</fieldset>
+        <label for="campaignRecipients">Recipient email addresses</label>
+        <p id="campaignRecipientsHelp">Enter up to 25 addresses, separated by commas or new lines. Each recipient receives a separate email.</p>
+        <textarea id="campaignRecipients" rows="3" maxlength="6500" required aria-describedby="campaignRecipientsHelp"></textarea>
+        <label for="campaignSubject">Subject</label>
+        <input id="campaignSubject" type="text" maxlength="120" required>
+        <label for="campaignMessage">Message</label>
+        <textarea id="campaignMessage" rows="6" maxlength="5000" required></textarea>
+        <label class="campaign-consent">
+            <input id="campaignConsent" type="checkbox" required>
+            <span>I confirm these recipients agreed to receive this type of email.</span>
+        </label>
+        <div class="campaign-actions">
+            <button class="gold-btn" type="submit">Preview email</button>
+        </div>
+    </form>
+    <section id="campaignPreview" class="campaign-preview" hidden aria-labelledby="campaignPreviewTitle">
+        <h3 id="campaignPreviewTitle">Review before sending</h3>
+        <p id="campaignCount"></p>
+        <p id="campaignSelectedPreview" translate="no"></p>
+        <strong id="campaignSubjectPreview" translate="no"></strong>
+        <div id="campaignMessagePreview" translate="no"></div>
+        <div class="campaign-actions">
+            <button id="campaignSend" class="gold-btn" type="button">Send email now</button>
+            <button id="campaignEdit" class="action-btn" type="button">Edit draft</button>
+        </div>
+    </section>
+    <p id="campaignStatus" role="status" aria-live="polite"></p>
+</section>
+
+<section class="dashboard-section qmyy-sales" aria-labelledby="dailySalesTitle">
+    <div class="section-heading">
+        <div>
+            <h2 id="dailySalesTitle">Daily sales this month</h2>
+            <p>Sales are recorded when a confirmed customer arrives. Dates follow Malaysia time.</p>
+            <p>Completed sales stay in the sales history after customer records are deleted.</p>
+        </div>
+    </div>
+    <p id="salesFeedback" role="status"></p>
+    <div class="qmyy-sales-table">
+        <table>
+            <thead><tr><th scope="col">DATE</th><th scope="col">Arrivals</th><th scope="col">Sales</th><th scope="col">Daily sales chart</th></tr></thead>
+            <tbody id="dailySalesRows"></tbody>
+        </table>
+    </div>
+</section>
+
+<section class="dashboard-section qmyy-data-reset" aria-labelledby="dataResetHeading">
+    <div class="section-heading">
+        <div>
+            <h2 id="dataResetHeading">Reset all data</h2>
+            <p>Clear all bookings, customer details, uploaded payment receipts and sales history. A backup is created first.</p>
+        </div>
+    </div>
+    <button type="button" class="action-btn delete-btn" id="openDataReset">Reset all data</button>
+    <p id="dataResetStatus" role="status"></p>
+</section>
+
+</main>
+<dialog id="dataResetDialog" class="qmyy-admin-dialog" aria-labelledby="dataResetTitle">
+    <form id="dataResetForm">
+        <h2 id="dataResetTitle">Confirm data reset</h2>
+        <p>Bookings, customer details, payment receipts and sales will be cleared from the live system.</p>
+        <label for="dataResetConfirmation">Type RESET to confirm.</label>
+        <input id="dataResetConfirmation" pattern="RESET" autocomplete="off" required>
+        <p id="dataResetError" role="status"></p>
+        <div class="verify-controls">
+            <button type="submit" class="action-btn delete-btn">Reset all data</button>
+            <button type="button" id="cancelDataReset" class="action-btn">Cancel</button>
+        </div>
+    </form>
+</dialog>
+<dialog id="adminPinDialog" class="qmyy-admin-dialog" aria-labelledby="adminPinTitle">
+    <form method="dialog">
+        <h2 id="adminPinTitle">Admin PIN</h2>
+        <label for="adminActionPin">Enter the nine-digit PIN</label>
+        <input id="adminActionPin" type="password" inputmode="numeric" pattern="[0-9]{9}" minlength="9" maxlength="9" autocomplete="off" required>
+        <div class="verify-controls">
+            <button type="submit" value="confirm" class="gold-btn">Confirm</button>
+            <button type="submit" value="cancel" class="action-btn" formnovalidate>Cancel</button>
+        </div>
+    </form>
+</dialog>
+<dialog id="customerEditDialog" class="qmyy-admin-dialog" aria-labelledby="customerEditTitle">
+    <form id="customerEditForm">
+        <h2 id="customerEditTitle">Edit customer details</h2>
+        <label for="editCustomerName">FULL NAME</label>
+        <input id="editCustomerName" name="customerName" maxlength="120" required>
+        <label for="editCustomerPhone">PHONE NUMBER</label>
+        <input id="editCustomerPhone" name="customerPhone" type="tel" maxlength="32" required>
+        <label for="editCustomerEmail">EMAIL ADDRESS</label>
+        <input id="editCustomerEmail" name="customerEmail" type="email" maxlength="254" required>
+        <p id="customerEditFeedback" role="status"></p>
+        <div class="verify-controls">
+            <button class="gold-btn" type="submit">Save customer details</button>
+            <button class="action-btn" id="cancelCustomerEdit" type="button">Cancel</button>
+        </div>
+    </form>
+</dialog>
+
+
+
+
+<!-- =====================================================
+     RECEIPT MODAL
+===================================================== -->
+
+<div
+    id="receiptModal"
+    class="modal"
+    onclick="closeReceipt(event)"
+>
+
+    <div
+        class="modal-box"
+        onclick="event.stopPropagation()"
+    >
+
+        <button
+            class="close-modal"
+            onclick="closeReceipt()"
+        >
+            ×
+        </button>
+
+
+        <h3>
+            PAYMENT RECEIPT
+        </h3>
+
+
+        <div id="receiptContent">
+            Loading receipt...
+        </div>
+        <button id="approveViewedReceipt" class="gold-btn" type="button" hidden>Verify payment &amp; approve</button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+   <div class="footer-logo">
+    <img
+        src="/uploads/qmyy-logo.png"
+        alt="QMYY BARBER"
+        class="footer-logo-image"
+    >
+</div>
+
+
+    <div>
+
+        <strong>
+            QMYY BARBER
+        </strong>
+
+        <p>
+            Sharp Look. Fresh Confidence.
+        </p>
+
+    </div>
+
+
+    <div class="footer-contact">
+
+        <p>
+            ✉ qmyybarber@gmail.com
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<script>
+
+
+/* =====================================================
+   GLOBAL DATA
+===================================================== */
+
+let allBookings = [];
+
+
+
+/* =====================================================
+   DATABASE ARCHIVE
+===================================================== */
+
+function isArchived(booking) {
+
+    return Number(
+        booking?.archived || 0
+    ) === 1;
+
+}
+
+
+
+/* =====================================================
+   LOGOUT
+===================================================== */
+
+async function logoutAdmin() {
+
+    if (
+        !qmyyLanguage.confirm(
+            "Adakah Kimi pasti mahu logout?"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/admin/logout",
+                {
+                    method: "POST"
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (
+            !response.ok ||
+            !result.success
+        ) {
+
+            throw new Error(
+                result.message ||
+                "Logout gagal."
+            );
+
+        }
+
+
+        window.location.href =
+            "/admin-login.html";
+
+
+    } catch (error) {
+
+        qmyyLanguage.alert(
+            error.message ||
+            "Logout gagal."
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   LOAD BOOKINGS
+===================================================== */
+
+async function loadBookings() {
+
+    try {
+
+        const response =
+            await fetch(
+                "/api/bookings"
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (
+            !response.ok ||
+            !result.success
+        ) {
+
+            throw new Error(
+                result.message ||
+                "Gagal mendapatkan booking."
+            );
+
+        }
+
+
+        allBookings =
+            result.bookings || [];
+
+
+        updateStatistics(
+            allBookings
+        );
+
+
+        renderUpcoming();
+
+        renderPending();
+
+        renderCharts();
+
+        renderRecords();
+        document.dispatchEvent(new Event("qmyy:bookings-loaded"));
+        if (window.qmyyLoadSales) void qmyyLoadSales();
+
+
+    } catch (error) {
+
+        console.error(error);
+
+
+        document.getElementById(
+            "bookingList"
+        ).innerHTML = `
+
+            <div class="empty-box">
+
+                Gagal mendapatkan data booking.
+
+                <br><br>
+
+                ${escapeHtml(
+                    error.message
+                )}
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+
+/* =====================================================
+   STATISTICS
+===================================================== */
+
+function updateStatistics(
+    bookings
+) {
+
+    const total =
+        bookings.length;
+
+
+    const pending =
+        bookings.filter(
+            b =>
+                b.status === "PENDING"
+        ).length;
+
+
+    const approved =
+        bookings.filter(
+            b =>
+                b.status === "APPROVED"
+        ).length;
+
+
+    const rejected =
+        bookings.filter(
+            b =>
+                b.status === "REJECTED"
+        ).length;
+
+
+    const cancelled =
+        bookings.filter(
+            b =>
+                b.status === "CANCELLED"
+        ).length;
+
+
+
+    document.getElementById(
+        "totalBookings"
+    ).textContent =
+        total;
+
+
+    document.getElementById(
+        "pendingBookings"
+    ).textContent =
+        pending;
+
+
+    document.getElementById(
+        "approvedBookings"
+    ).textContent =
+        approved;
+
+
+    document.getElementById(
+        "rejectedBookings"
+    ).textContent =
+        rejected;
+
+
+    document.getElementById(
+        "cancelledBookings"
+    ).textContent =
+        cancelled;
+
+
+
+
+}
+
+
+
+/* =====================================================
+   UPCOMING BOOKINGS
+===================================================== */
+
+function renderUpcoming() {
+
+    const container =
+        document.getElementById(
+            "upcomingList"
+        );
+
+
+    const now =
+        new Date();
+
+
+    const upcoming =
+        allBookings
+
+            .filter(
+                booking =>
+                    booking.status ===
+                        "APPROVED" &&
+                    !isArchived(
+                        booking
+                    )
+            )
+
+            .map(
+                booking => {
+
+                    const dateTime =
+                        new Date(
+                            `${booking.booking_date}T${convertTime(
+                                booking.booking_time
+                            )}`
+                        );
+
+                    return {
+                        ...booking,
+                        dateTime
+                    };
+
+                }
+            )
+
+            .filter(
+                booking =>
+                    booking.dateTime >= now
+            )
+
+            .sort(
+                (
+                    a,
+                    b
+                ) =>
+                    a.dateTime -
+                    b.dateTime
+            )
+
+            .slice(
+                0,
+                9
+            );
+
+
+    if (!upcoming.length) {
+
+        container.innerHTML = `
+
+            <div class="empty-box">
+
+                Tiada upcoming booking.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        upcoming.map(
+            booking => {
+
+                const date =
+                    new Date(
+                        `${booking.booking_date}T00:00:00`
+                    );
+
+
+                const today =
+                    new Date();
+
+
+                const isToday =
+                    date.toDateString() ===
+                    today.toDateString();
+
+
+                const tomorrow =
+                    new Date();
+
+
+                tomorrow.setDate(
+                    tomorrow.getDate() + 1
+                );
+
+
+                const isTomorrow =
+                    date.toDateString() ===
+                    tomorrow.toDateString();
+
+
+                let label =
+                    formatDate(
+                        booking.booking_date
+                    );
+
+
+                if (isToday) {
+                    label = "TODAY";
+                }
+
+                if (isTomorrow) {
+                    label = "TOMORROW";
+                }
+
+
+                return `
+
+                    <div class="
+                        upcoming-card
+                        ${isToday ? "today" : ""}
+                    ">
+
+                        <div class="upcoming-date">
+                            ${escapeHtml(label)}
+                        </div>
+
+                        <div class="upcoming-time">
+                            ${escapeHtml(
+                                booking.booking_time
+                            )}
+                        </div>
+
+                        <div class="upcoming-name">
+                            ${escapeHtml(
+                                booking.full_name
+                            )}
+                        </div>
+
+                        <div class="upcoming-detail">
+
+                            ${escapeHtml(
+                                booking.service
+                            )}
+
+                            •
+
+                            ${escapeHtml(
+                                booking.barber
+                            )}
+
+                        </div>
+
+                        <div class="upcoming-id">
+
+                            ${escapeHtml(
+                                booking.booking_id
+                            )}
+
+                        </div>
+
+                    </div>
+
+                `;
+
+            }
+        ).join("");
+
+}
+
+
+
+/* =====================================================
+   PENDING
+===================================================== */
+
+function renderPending() {
+
+    const container =
+        document.getElementById(
+            "pendingList"
+        );
+
+
+    const pending =
+        allBookings.filter(
+            b =>
+                b.status ===
+                "PENDING"
+        );
+
+
+    if (!pending.length) {
+
+        container.innerHTML = `
+
+            <div class="empty-box">
+
+                Tiada pending booking 🎉
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    container.innerHTML =
+        pending.map(
+            booking => `
+
+                <div class="pending-card">
+
+                    <div class="pending-main">
+
+                        <strong>
+
+                            ${escapeHtml(
+                                booking.full_name
+                            )}
+
+                        </strong>
+
+                        <p>
+
+                            ${escapeHtml(
+                                booking.booking_id
+                            )}
+
+                            •
+
+                            ${escapeHtml(
+                                booking.service
+                            )}
+
+                            •
+
+                            ${escapeHtml(
+                                booking.booking_date
+                            )}
+
+                            •
+
+                            ${escapeHtml(
+                                booking.booking_time
+                            )}
+
+                        </p>
+
+                        <dl class="customer-contact">
+                            <div><dt>PHONE</dt><dd translate="no">${escapeHtml(booking.phone || "-")}</dd></div>
+                            <div><dt>EMAIL ADDRESS</dt><dd translate="no">${escapeHtml(booking.email || "-")}</dd></div>
+                        </dl>
+                    </div>
+
+
+                    <div class="pending-actions">
+                        ${booking.email ? `
+                            <button class="action-btn" type="button" data-campaign-booking="${escapeHtml(booking.booking_id)}">Email customer</button>
+                        ` : ""}
+
+
+                        <button
+                            class="action-btn view-btn"
+                            onclick="viewReceipt(
+                                '${escapeJs(
+                                    booking.booking_id
+                                )}',
+                                '${escapeJs(
+                                    booking.receipt_path || ""
+                                )}'
+                            )"
+                        >
+                            RECEIPT
+                        </button>
+
+
+                        <button
+                            class="action-btn approve-btn"
+                            onclick="approveBooking(
+                                '${escapeJs(
+                                    booking.booking_id
+                                )}'
+                            )"
+                        >
+                            Verify payment &amp; approve
+                        </button>
+
+
+                        <button
+                            class="action-btn reject-btn"
+                            onclick="rejectBooking(
+                                '${escapeJs(
+                                    booking.booking_id
+                                )}'
+                            )"
+                        >
+                            REJECT
+                        </button>
+
+                    </div>
+
+                </div>
+
+            `
+        ).join("");
+
+}
+
+
+
+/* =====================================================
+   CHARTS
+===================================================== */
+
+function renderCharts() {
+
+    renderStatusChart();
+
+    renderServiceChart();
+
+    renderBarberChart();
+
+
+}
+
+
+
+function renderStatusChart() {
+
+    const data = {
+
+        PENDING:
+            allBookings.filter(
+                b =>
+                    b.status === "PENDING"
+            ).length,
+
+        APPROVED:
+            allBookings.filter(
+                b =>
+                    b.status === "APPROVED"
+            ).length,
+
+        REJECTED:
+            allBookings.filter(
+                b =>
+                    b.status === "REJECTED"
+            ).length,
+
+        CANCELLED:
+            allBookings.filter(
+                b =>
+                    b.status === "CANCELLED"
+            ).length
+
+    };
+
+
+    const max =
+        Math.max(
+            ...Object.values(data),
+            1
+        );
+
+
+    document.getElementById(
+        "statusChart"
+    ).innerHTML =
+        Object.entries(data)
+            .map(
+                (
+                    [
+                        label,
+                        value
+                    ]
+                ) => `
+
+                    <div class="bar-row">
+
+                        <div class="bar-label">
+
+                            <span>
+                                ${label}
+                            </span>
+
+                            <strong>
+                                ${value}
+                            </strong>
+
+                        </div>
+
+                        <div class="bar-track">
+
+                            <div
+                                class="
+                                    bar-fill
+                                    ${
+                                        label === "APPROVED"
+                                            ? "green"
+                                            : label === "REJECTED"
+                                                ? "red"
+                                                : ""
+                                    }
+                                "
+                                style="
+                                    width:${
+                                        (value / max) * 100
+                                    }%;
+                                "
+                            ></div>
+
+                        </div>
+
+                    </div>
+
+                `
+            ).join("");
+
+}
+
+
+
+function renderServiceChart() {
+
+    const counts = {};
+
+
+    allBookings.forEach(
+        booking => {
+
+            const name =
+                booking.service ||
+                "Unknown";
+
+
+            counts[name] =
+                (
+                    counts[name] ||
+                    0
+                ) + 1;
+
+        }
+    );
+
+
+    renderSimpleChart(
+        "serviceChart",
+        counts,
+        "blue"
+    );
+
+}
+
+
+
+function renderBarberChart() {
+
+    const counts = {};
+
+
+    allBookings.forEach(
+        booking => {
+
+            const name =
+                booking.barber ||
+                "Unknown";
+
+
+            counts[name] =
+                (
+                    counts[name] ||
+                    0
+                ) + 1;
+
+        }
+    );
+
+
+    renderSimpleChart(
+        "barberChart",
+        counts,
+        ""
+    );
+
+}
+
+
+
+
+
+
+
+function renderSimpleChart(
+    elementId,
+    data,
+    colorClass = "",
+    money = false
+) {
+
+    const container =
+        document.getElementById(
+            elementId
+        );
+
+
+    const entries =
+        Object.entries(data)
+            .sort(
+                (
+                    a,
+                    b
+                ) =>
+                    b[1] -
+                    a[1]
+            )
+            .slice(
+                0,
+                6
+            );
+
+
+    if (!entries.length) {
+
+        container.innerHTML = `
+
+            <div class="empty-chart">
+                Belum ada data.
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    const max =
+        Math.max(
+            ...entries.map(
+                item =>
+                    item[1]
+            ),
+            1
+        );
+
+
+    container.innerHTML =
+        entries.map(
+            (
+                [
+                    label,
+                    value
+                ]
+            ) => `
+
+                <div class="bar-row">
+
+                    <div class="bar-label">
+
+                        <span>
+                            ${escapeHtml(label)}
+                        </span>
+
+                        <strong>
+
+                            ${
+                                money
+                                    ? `RM${Number(
+                                        value
+                                    ).toFixed(2)}`
+                                    : value
+                            }
+
+                        </strong>
+
+                    </div>
+
+                    <div class="bar-track">
+
+                        <div
+                            class="
+                                bar-fill
+                                ${colorClass}
+                            "
+                            style="
+                                width:${
+                                    (value / max) * 100
+                                }%;
+                            "
+                        ></div>
+
+                    </div>
+
+                </div>
+
+            `
+        ).join("");
+
+}
+
+
+
+/* =====================================================
+   RECORDS
+===================================================== */
+
+function renderRecords() {
+
+    const list =
+        document.getElementById(
+            "bookingList"
+        );
+
+
+    const search =
+        (
+            document.getElementById(
+                "recordSearch"
+            ).value || ""
+        )
+        .toLowerCase()
+        .trim();
+
+
+    const filter =
+        document.getElementById(
+            "recordFilter"
+        ).value;
+
+
+    let bookings =
+        allBookings.filter(
+            booking => {
+
+                const text = `
+
+                    ${booking.booking_id}
+                    ${booking.full_name}
+                    ${booking.phone}
+                    ${booking.email}
+                    ${booking.service}
+                    ${booking.barber}
+
+                `.toLowerCase();
+
+
+                const searchMatch =
+                    !search ||
+                    text.includes(
+                        search
+                    );
+
+
+                const statusMatch =
+                    filter === "ALL" ||
+                    booking.status ===
+                        filter;
+
+
+                return (
+                    searchMatch &&
+                    statusMatch
+                );
+
+            }
+        );
+
+
+    bookings =
+        bookings.sort(
+            (
+                a,
+                b
+            ) => {
+
+                const aArchived =
+                    isArchived(a);
+
+                const bArchived =
+                    isArchived(b);
+
+
+                if (
+                    aArchived !==
+                    bArchived
+                ) {
+
+                    return aArchived
+                        ? 1
+                        : -1;
+
+                }
+
+
+                return 0;
+
+            }
+        );
+
+
+    if (!bookings.length) {
+
+        list.innerHTML = `
+
+            <div class="empty-box">
+
+                Tiada booking dijumpai.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    list.innerHTML =
+        bookings.map(
+            booking => {
+
+                const status =
+                    String(
+                        booking.status ||
+                        "PENDING"
+                    ).toUpperCase();
+
+
+                const archived =
+                    isArchived(booking);
+
+
+                return `
+
+                    <article class="booking-card">
+
+
+                        <div class="booking-top">
+
+                            <div>
+
+                                <div class="booking-id">
+
+                                    ${escapeHtml(
+                                        booking.booking_id
+                                    )}
+
+                                    ${
+                                        archived
+                                            ? " • ARCHIVED"
+                                            : ""
+                                    }
+
+                                </div>
+
+
+                                <div class="customer-name">
+
+                                    ${escapeHtml(
+                                        booking.full_name
+                                    )}
+
+                                </div>
+
+                            </div>
+
+
+                            <div
+                                class="
+                                    status
+                                    ${status.toLowerCase()}
+                                "
+                            >
+
+                                ${escapeHtml(
+                                    status
+                                )}
+
+                            </div>
+
+                        </div>
+
+
+
+                        <div class="booking-info-grid">
+
+
+                            <div class="info-item">
+
+                                <span>
+                                    SERVICE
+                                </span>
+
+                                <strong>
+                                    ${escapeHtml(
+                                        booking.service
+                                    )}
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info-item">
+
+                                <span>
+                                    BARBER
+                                </span>
+
+                                <strong>
+                                    ${escapeHtml(
+                                        booking.barber
+                                    )}
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info-item">
+
+                                <span>
+                                    DATE
+                                </span>
+
+                                <strong>
+                                    ${escapeHtml(
+                                        booking.booking_date
+                                    )}
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info-item">
+
+                                <span>
+                                    TIME
+                                </span>
+
+                                <strong>
+                                    ${escapeHtml(
+                                        booking.booking_time
+                                    )}
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info-item">
+
+                                <span>
+                                    PHONE
+                                </span>
+
+                                <strong>
+                                    ${escapeHtml(
+                                        booking.phone
+                                    )}
+                                </strong>
+
+                            </div>
+
+
+                            <div class="info-item">
+                                <span>EMAIL ADDRESS</span>
+                                <strong translate="no">${escapeHtml(booking.email || "-")}</strong>
+                            </div>
+
+                            <div class="info-item">
+
+                                <span>
+                                    AMOUNT
+                                </span>
+
+                                <strong>
+                                    RM${Number(
+                                        booking.amount ||
+                                        0
+                                    ).toFixed(2)}
+                                </strong>
+
+                            </div>
+
+
+                        </div>
+
+
+
+                        <div class="booking-actions">
+                            <button class="action-btn" type="button" data-edit-customer="${escapeHtml(booking.booking_id)}">Edit customer details</button>
+                            ${booking.checked_in_at ? '<span class="qmyy-arrived">Arrived</span>' :
+                                status === "APPROVED" && !archived ? `<button class="gold-btn" type="button" data-check-in="${escapeHtml(booking.booking_id)}">Confirm arrival</button>` : ""}
+
+                        ${booking.email ? `
+                            <button class="action-btn" type="button" data-campaign-booking="${escapeHtml(booking.booking_id)}">Email customer</button>
+                        ` : ""}
+
+
+
+                            <button
+                                class="action-btn view-btn"
+                                onclick="viewReceipt(
+                                    '${escapeJs(
+                                        booking.booking_id
+                                    )}',
+                                    '${escapeJs(
+                                        booking.receipt_path ||
+                                        ""
+                                    )}'
+                                )"
+                            >
+                                VIEW RECEIPT
+                            </button>
+
+
+                            ${
+                                status ===
+                                "PENDING"
+
+                                ?
+
+                                `
+
+                                <button
+                                    class="action-btn approve-btn"
+                                    onclick="approveBooking(
+                                        '${escapeJs(
+                                            booking.booking_id
+                                        )}'
+                                    )"
+                                >
+                                    Verify payment &amp; approve
+                                </button>
+
+
+                                <button
+                                    class="action-btn reject-btn"
+                                    onclick="rejectBooking(
+                                        '${escapeJs(
+                                            booking.booking_id
+                                        )}'
+                                    )"
+                                >
+                                    REJECT
+                                </button>
+
+                                `
+
+                                :
+
+                                ""
+                            }
+
+
+                            ${
+                                (
+                                    status ===
+                                        "APPROVED" ||
+                                    status ===
+                                        "REJECTED" ||
+                                    status ===
+                                        "CANCELLED"
+                                )
+
+                                ?
+
+                                archived
+
+                                    ?
+
+                                    `
+
+                                    <button
+                                        class="action-btn archive-btn"
+                                        onclick="unarchiveBooking(
+                                            '${escapeJs(
+                                                booking.booking_id
+                                            )}'
+                                        )"
+                                    >
+                                        RESTORE
+                                    </button>
+
+                                    <button
+                                        class="action-btn delete-btn"
+                                        onclick="deletePermanent(
+                                            '${escapeJs(
+                                                booking.booking_id
+                                            )}'
+                                        )"
+                                    >
+                                        DELETE PERMANENTLY
+                                    </button>
+
+                                    `
+
+                                    :
+
+                                    `
+
+                                    <button
+                                        class="action-btn archive-btn"
+                                        onclick="archiveBooking(
+                                            '${escapeJs(
+                                                booking.booking_id
+                                            )}'
+                                        )"
+                                    >
+                                        ARCHIVE
+                                    </button>
+
+                                    `
+
+                                :
+
+                                ""
+                            }
+
+
+                        </div>
+
+
+                    </article>
+
+                `;
+
+            }
+        ).join("");
+
+}
+
+
+
+/* =====================================================
+   APPROVE
+===================================================== */
+
+async function approveBooking(
+    bookingId
+) {
+
+    if (
+        !qmyyLanguage.confirm(
+            "Have you checked the payment proof? Approve this booking?"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    await updateStatus(
+        bookingId,
+        "APPROVED"
+    );
+
+}
+
+
+
+/* =====================================================
+   REJECT
+===================================================== */
+
+async function rejectBooking(
+    bookingId
+) {
+
+    const reason =
+        qmyyLanguage.prompt(
+            "Masukkan sebab rejection:"
+        );
+
+
+    if (reason === null) {
+
+        return;
+
+    }
+
+
+    const rejectionReason =
+        reason.trim() ||
+        "Payment tidak dapat disahkan.";
+
+
+    await updateStatus(
+        bookingId,
+        "REJECTED",
+        rejectionReason
+    );
+
+}
+
+
+
+/* =====================================================
+   UPDATE STATUS
+===================================================== */
+
+async function updateStatus(
+    bookingId,
+    status,
+    rejectionReason = null
+) {
+
+    try {
+
+        const response =
+            await qmyyProtectedFetch(
+                `/api/bookings/${encodeURIComponent(
+                    bookingId
+                )}/status`,
+                {
+
+                    method:
+                        "PATCH",
+
+                    headers: {
+
+                        "Content-Type":
+                            "application/json"
+
+                    },
+
+                    body:
+                        JSON.stringify({
+
+                            status:
+                                status,
+
+                            rejection_reason:
+                                rejectionReason
+
+                        })
+
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (
+            !response.ok ||
+            !result.success
+        ) {
+
+            throw new Error(
+                result.message ||
+                "Gagal kemaskini booking."
+            );
+
+        }
+
+
+        if (
+            !result.unchanged && result.email_sent === false &&
+            (
+                status === "APPROVED" ||
+                status === "REJECTED"
+            )
+        ) {
+
+            showMessage(
+                "Status berjaya. Email customer gagal dihantar.",
+                true
+            );
+
+        } else {
+
+            showMessage(
+                `Booking berjaya ${status}.`
+            );
+
+        }
+
+
+        await loadBookings();
+
+
+    } catch (error) {
+
+        console.error(error);
+
+
+        showMessage(
+            error.message,
+            true
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   ARCHIVE BOOKING - DATABASE
+===================================================== */
+
+async function archiveBooking(
+    bookingId
+) {
+
+    if (
+        !qmyyLanguage.confirm(
+            "Archive booking ini?\n\nRekod tidak akan dipadam."
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await qmyyProtectedFetch(
+                `/api/bookings/${encodeURIComponent(
+                    bookingId
+                )}/archive`,
+                {
+                    method: "PATCH"
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (
+            !response.ok ||
+            !result.success
+        ) {
+
+            throw new Error(
+                result.message ||
+                "Gagal archive booking."
+            );
+
+        }
+
+
+        showMessage(
+            "Booking berjaya di-archive. Rekod masih disimpan."
+        );
+
+
+        await loadBookings();
+
+
+    } catch (error) {
+
+        console.error(error);
+
+
+        showMessage(
+            error.message,
+            true
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   RESTORE
+===================================================== */
+
+async function unarchiveBooking(
+    bookingId
+) {
+
+    try {
+
+        const response =
+            await qmyyProtectedFetch(
+                `/api/bookings/${encodeURIComponent(
+                    bookingId
+                )}/unarchive`,
+                {
+                    method: "PATCH"
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (
+            !response.ok ||
+            !result.success
+        ) {
+
+            throw new Error(
+                result.message ||
+                "Gagal restore booking."
+            );
+
+        }
+
+
+        showMessage(
+            "Booking berjaya dipulihkan."
+        );
+
+
+        await loadBookings();
+
+
+    } catch (error) {
+
+        console.error(error);
+
+
+        showMessage(
+            error.message,
+            true
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   CLEAR COMPLETED
+===================================================== */
+
+async function clearCompleted() {
+
+    const completed =
+        allBookings.filter(
+            booking =>
+                (
+                    booking.status ===
+                        "APPROVED" ||
+                    booking.status ===
+                        "REJECTED" ||
+                    booking.status ===
+                        "CANCELLED"
+                ) &&
+                !isArchived(
+                    booking
+                )
+        );
+
+
+    if (!completed.length) {
+
+        showMessage(
+            "Tiada completed booking untuk di-clear."
+        );
+
+        return;
+
+    }
+
+
+    if (
+        !qmyyLanguage.confirm(
+            `Archive ${completed.length} completed booking?\n\nRekod masih disimpan dalam database dan boleh dipulihkan.`
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await qmyyProtectedFetch(
+                "/api/bookings/archive-completed",
+                {
+                    method: "PATCH"
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (
+            !response.ok ||
+            !result.success
+        ) {
+
+            throw new Error(
+                result.message ||
+                "Gagal clear completed booking."
+            );
+
+        }
+
+
+        showMessage(
+            `${result.archived_count} booking berjaya di-clear. Rekod masih disimpan.`
+        );
+
+
+        await loadBookings();
+
+
+    } catch (error) {
+
+        console.error(error);
+
+
+        showMessage(
+            error.message,
+            true
+        );
+
+    }
+
+}
+
+
+
+/* =====================================================
+   RECEIPT
+=====================================================
+*/
+
+
+/* =====================================================
+   DELETE PERMANENTLY
+===================================================== */
+
+async function deletePermanent(
+    bookingId
+) {
+
+    const firstConfirm =
+        qmyyLanguage.confirm(
+            "WARNING!\n\nBooking ini akan dipadam PERMANENTLY daripada database.\n\nTindakan ini tidak boleh di-undo.\n\nTeruskan?"
+        );
+
+
+    if (!firstConfirm) {
+
+        return;
+
+    }
+
+
+    const secondConfirm =
+        qmyyLanguage.confirm(
+            `Pasti mahu DELETE PERMANENTLY booking ${bookingId}?\n\nData booking dan receipt akan dipadam.`
+        );
+
+
+    if (!secondConfirm) {
+
+        return;
+
+    }
+
+
+    try {
+
+        const response =
+            await qmyyProtectedFetch(
+                `/api/bookings/${encodeURIComponent(
+                    bookingId
+                )}/permanent`,
+                {
+                    method: "DELETE"
+                }
+            );
+
+
+        const result =
+            await response.json();
+
+
+        if (
+            !response.ok ||
+            !result.success
+        ) {
+
+            throw new Error(
+                result.message ||
+                "Gagal delete booking."
+            );
+
+        }
+
+
+        showMessage(
+            "Booking telah dipadam PERMANENTLY."
+        );
+
+
+        await loadBookings();
+
+
+    } catch (error) {
+
+        console.error(error);
+
+
+        showMessage(
+            error.message,
+            true
+        );
+
+    }
+
+}
+
+
+function viewReceipt(
+    bookingId,
+    receiptPath
+) {
+
+    const modal =
+        document.getElementById(
+            "receiptModal"
+        );
+
+
+    const content =
+        document.getElementById(
+            "receiptContent"
+        );
+
+
+    modal.classList.add(
+        "active"
+    );
+
+
+    const approval = document.getElementById("approveViewedReceipt");
+    const booking = allBookings.find(item => item.booking_id === bookingId);
+    approval.hidden = !receiptPath || !booking || booking.status !== "PENDING" || isArchived(booking);
+    approval.onclick = async () => {
+        approval.disabled = true;
+        try {
+            await approveBooking(bookingId);
+            const current = allBookings.find(item => item.booking_id === bookingId);
+            approval.hidden = !current || current.status !== "PENDING";
+        } finally {
+            approval.disabled = false;
+        }
+    };
+    if (!receiptPath) {
+
+        content.innerHTML = `
+
+            <p style="color:#888;">
+                Receipt belum tersedia untuk booking ini.
+            </p>
+
+        `;
+
+        return;
+
+    }
+
+
+    let receiptUrl =
+        receiptPath;
+
+
+    if (
+        !receiptPath.startsWith("/") &&
+        !receiptPath.startsWith("http")
+    ) {
+
+        receiptUrl =
+            "/" +
+            receiptPath;
+
+    }
+
+
+    const extension =
+        receiptPath
+            .split(".")
+            .pop()
+            .toLowerCase();
+
+
+    if (
+        [
+            "jpg",
+            "jpeg",
+            "png",
+            "gif",
+            "webp"
+        ].includes(
+            extension
+        )
+    ) {
+
+        content.innerHTML = `
+
+            <img
+                src="${escapeHtml(
+                    receiptUrl
+                )}"
+                class="receipt-image"
+                alt="Payment Receipt"
+            >
+
+
+            <a
+                href="${escapeHtml(
+                    receiptUrl
+                )}"
+                target="_blank"
+                class="receipt-link"
+            >
+                OPEN RECEIPT
+            </a>
+
+        `;
+
+    } else {
+
+        content.innerHTML = `
+
+            <p style="color:#aaa;">
+                Receipt file tersedia.
+            </p>
+
+
+            <a
+                href="${escapeHtml(
+                    receiptUrl
+                )}"
+                target="_blank"
+                class="receipt-link"
+            >
+                OPEN RECEIPT
+            </a>
+
+        `;
+
+    }
+
+}
+
+
+
+function closeReceipt(
+    event
+) {
+
+    if (
+        event &&
+        event.target !==
+        event.currentTarget
+    ) {
+
+        return;
+
+    }
+
+
+    document
+        .getElementById(
+            "receiptModal"
+        )
+        .classList.remove(
+            "active"
+        );
+
+}
+
+
+
+/* =====================================================
+   MESSAGE
+===================================================== */
+
+function showMessage(
+    message,
+    error = false
+) {
+
+    const box =
+        document.getElementById(
+            "adminMessage"
+        );
+
+
+    box.textContent =
+        message;
+
+
+    box.style.display =
+        "block";
+
+
+    box.style.color =
+        error
+            ? "#ff5c5c"
+            : "#dcb52f";
+
+
+    box.style.borderColor =
+        error
+            ? "#ff5c5c"
+            : "#dcb52f";
+
+
+    setTimeout(
+        () => {
+
+            box.style.display =
+                "none";
+
+        },
+        4500
+    );
+
+}
+
+
+
+/* =====================================================
+   DATE HELPERS
+===================================================== */
+
+function formatDate(
+    dateString
+) {
+
+    const date =
+        new Date(
+            `${dateString}T00:00:00`
+        );
+
+
+    return date.toLocaleDateString(
+        qmyyLanguage.locale,
+        {
+            day: "2-digit",
+            month: "short",
+            year: "numeric"
+        }
+    );
+
+}
+
+
+function convertTime(
+    time
+) {
+
+    if (!time) {
+
+        return "00:00";
+
+    }
+
+
+    const match =
+        String(time).match(
+            /(\d{1,2}):(\d{2})\s*(AM|PM)?/i
+        );
+
+
+    if (!match) {
+
+        return "00:00";
+
+    }
+
+
+    let hour =
+        Number(
+            match[1]
+        );
+
+
+    const minute =
+        match[2];
+
+
+    const period =
+        match[3]
+            ? match[3].toUpperCase()
+            : null;
+
+
+    if (
+        period === "PM" &&
+        hour !== 12
+    ) {
+
+        hour += 12;
+
+    }
+
+
+    if (
+        period === "AM" &&
+        hour === 12
+    ) {
+
+        hour = 0;
+
+    }
+
+
+    return `${String(
+        hour
+    ).padStart(
+        2,
+        "0"
+    )}:${minute}`;
+
+}
+
+
+
+/* =====================================================
+   SECURITY
+===================================================== */
+
+function escapeHtml(
+    value
+) {
+
+    return String(
+        value ?? ""
+    )
+
+    .replaceAll(
+        "&",
+        "&amp;"
+    )
+
+    .replaceAll(
+        "<",
+        "&lt;"
+    )
+
+    .replaceAll(
+        ">",
+        "&gt;"
+    )
+
+    .replaceAll(
+        '"',
+        "&quot;"
+    )
+
+    .replaceAll(
+        "'",
+        "&#039;"
+    );
+
+}
+
+
+function escapeJs(
+    value
+) {
+
+    return String(
+        value ?? ""
+    )
+
+    .replaceAll(
+        "\\",
+        "\\\\"
+    )
+
+    .replaceAll(
+        "'",
+        "\\'"
+    )
+
+    .replaceAll(
+        "\n",
+        "\\n"
+    )
+
+    .replaceAll(
+        "\r",
+        "\\r"
+    );
+
+}
+
+
+
+/* =====================================================
+   START
+===================================================== */
+
+loadBookings();
+
+/* AUTO REFRESH ADMIN DASHBOARD
+   Data akan dikemaskini automatik setiap 30 saat.
+   Button REFRESH masih boleh digunakan secara manual.
+*/
+setInterval(() => {
+    loadBookings();
+}, 30000);
+
+</script>
+
+
+</body>
+
+</html>

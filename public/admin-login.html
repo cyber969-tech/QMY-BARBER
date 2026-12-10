@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Admin Login | QMYY BARBER</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            background: #080808;
+
+            color: #ffffff;
+
+            font-family:
+                Arial,
+                Helvetica,
+                sans-serif;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+        }
+
+
+        .login-wrapper {
+
+            width: 100%;
+
+            max-width: 460px;
+
+            padding: 25px;
+
+        }
+
+
+        .brand {
+
+            text-align: center;
+
+            margin-bottom: 35px;
+
+        }
+
+
+        /* QMYY LOGO */
+
+        .logo {
+
+            width: 70px;
+
+            height: 70px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            margin: 0 auto 18px;
+
+        }
+
+
+        .logo img {
+
+            width: 100%;
+
+            height: 100%;
+
+            object-fit: contain;
+
+            display: block;
+
+        }
+
+
+        .brand h1 {
+
+            font-size: 24px;
+
+            letter-spacing: 5px;
+
+        }
+
+
+        .brand span {
+
+            display: block;
+
+            margin-top: 8px;
+
+            color: #d8b42c;
+
+            font-size: 10px;
+
+            letter-spacing: 5px;
+
+        }
+
+
+        .login-card {
+
+            background: #101010;
+
+            border: 1px solid #2d2d2d;
+
+            padding: 40px;
+
+        }
+
+
+        .small-title {
+
+            color: #d8b42c;
+
+            font-size: 10px;
+
+            letter-spacing: 4px;
+
+            margin-bottom: 12px;
+
+        }
+
+
+        .login-card h2 {
+
+            font-size: 32px;
+
+            margin-bottom: 30px;
+
+        }
+
+
+        .field {
+
+            margin-bottom: 20px;
+
+        }
+
+
+        .field label {
+
+            display: block;
+
+            color: #999;
+
+            font-size: 10px;
+
+            letter-spacing: 2px;
+
+            margin-bottom: 9px;
+
+        }
+
+
+        .field input {
+
+            width: 100%;
+
+            height: 50px;
+
+            background: #080808;
+
+            border: 1px solid #393939;
+
+            color: #ffffff;
+
+            padding: 0 15px;
+
+            outline: none;
+
+            font-size: 14px;
+
+        }
+
+
+        .field input:focus {
+
+            border-color: #d8b42c;
+
+        }
+
+
+        .login-button {
+
+            width: 100%;
+
+            height: 52px;
+
+            margin-top: 8px;
+
+            border: 1px solid #d8b42c;
+
+            background: #d8b42c;
+
+            color: #000000;
+
+            font-weight: bold;
+
+            letter-spacing: 2px;
+
+            cursor: pointer;
+
+        }
+
+
+        .login-button:hover {
+
+            background: #edca3d;
+
+        }
+
+
+        .login-button:disabled {
+
+            opacity: 0.6;
+
+            cursor: not-allowed;
+
+        }
+
+
+        .message {
+
+            display: none;
+
+            margin-top: 18px;
+
+            padding: 13px;
+
+            border: 1px solid #6d2929;
+
+            color: #ff6d6d;
+
+            font-size: 13px;
+
+            line-height: 1.5;
+
+        }
+
+
+        .message.show {
+
+            display: block;
+
+        }
+
+
+        .back {
+
+            display: block;
+
+            text-align: center;
+
+            margin-top: 25px;
+
+            color: #777;
+
+            text-decoration: none;
+
+            font-size: 12px;
+
+        }
+
+
+        .back:hover {
+
+            color: #d8b42c;
+
+        }
+
+
+        .footer {
+
+            text-align: center;
+
+            margin-top: 25px;
+
+            color: #555;
+
+            font-size: 11px;
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .login-card {
+
+                padding: 28px 22px;
+
+            }
+
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="/qmyy-premium.css?v=3">
+    <link rel="stylesheet" href="/qmyy-refinement.css?v=4">
+    <script src="/qmyy-language.js?v=4"></script>
+    <script defer src="/qmyy-premium.js?v=3"></script>
+</head>
+
+
+<body data-qmyy-page="admin-login">
+
+
+    <div class="login-wrapper">
+
+
+        <div class="brand">
+
+
+            <!-- QMYY BARBER LOGO -->
+
+            <div class="logo">
+
+                <img
+                    src="/uploads/qmyy-logo.png"
+                    alt="QMYY BARBER"
+                >
+
+            </div>
+
+
+            <h1>
+                QMYY
+            </h1>
+
+
+            <span translate="no">
+                BARBER
+            </span>
+
+        </div>
+
+
+        <div class="login-card">
+
+            <div class="small-title">
+                SECURE ACCESS
+            </div>
+
+
+            <h2>
+                ADMIN LOGIN
+            </h2>
+
+
+            <form id="loginForm">
+
+
+                <div class="field">
+
+                    <label for="email">
+                        ADMIN EMAIL
+                    </label>
+
+
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="admin@qmyybarber.com"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="field">
+
+                    <label for="password">
+                        PASSWORD
+                    </label>
+
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter admin password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="login-button"
+                    id="loginButton"
+                >
+                    LOGIN
+                </button>
+
+
+                <div
+                    id="message"
+                    class="message"
+                ></div>
+
+
+            </form>
+
+        </div>
+
+
+        <a
+            href="/"
+            class="back"
+        >
+            ← BACK TO QMYY BARBER
+        </a>
+
+
+        <div class="footer">
+            QMYY BARBER · ADMIN AREA
+        </div>
+
+
+    </div>
+
+
+    <script>
+
+        const loginForm =
+            document.getElementById(
+                "loginForm"
+            );
+
+
+        const loginButton =
+            document.getElementById(
+                "loginButton"
+            );
+
+
+        const message =
+            document.getElementById(
+                "message"
+            );
+
+
+        loginForm.addEventListener(
+            "submit",
+            async function(event) {
+
+                event.preventDefault();
+
+
+                const email =
+                    document
+                        .getElementById(
+                            "email"
+                        )
+                        .value
+                        .trim();
+
+
+                const password =
+                    document
+                        .getElementById(
+                            "password"
+                        )
+                        .value;
+
+
+                message.className =
+                    "message";
+
+                message.textContent =
+                    "";
+
+
+                loginButton.disabled =
+                    true;
+
+                loginButton.textContent =
+                    "LOGGING IN...";
+
+
+                try {
+
+                    const response =
+                        await fetch(
+                            "/api/admin/login",
+                            {
+
+                                method:
+                                    "POST",
+
+                                headers: {
+
+                                    "Content-Type":
+                                        "application/json"
+
+                                },
+
+                                body:
+                                    JSON.stringify({
+
+                                        email:
+                                            email,
+
+                                        password:
+                                            password
+
+                                    })
+
+                            }
+                        );
+
+
+                    const result =
+                        await response.json();
+
+
+                    if (
+                        !response.ok ||
+                        !result.success
+                    ) {
+
+                        throw new Error(
+                            result.message ||
+                            "Login gagal."
+                        );
+
+                    }
+
+
+                    window.location.href =
+                        "/admin.html";
+
+
+                } catch (error) {
+
+                    message.textContent =
+                        error.message ||
+                        "Login gagal.";
+
+
+                    message.className =
+                        "message show";
+
+
+                    loginButton.disabled =
+                        false;
+
+
+                    loginButton.textContent =
+                        "LOGIN";
+
+                }
+
+            }
+        );
+
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: qmyy-barber
+    runtime: docker
+    region: singapore
+    plan: starter
+    branch: main
+    autoDeployTrigger: commit
+    healthCheckPath: /
+    disk:
+      name: qmyy-data
+      mountPath: /data
+      sizeGB: 1
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: QMYY_DATA_DIR
+        value: /data
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: ADMIN_PIN
+        sync: false
+      - key: SESSION_SECRET
+        generateValue: true

@@ -1,0 +1,1822 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Payment Review | QMYY BARBER</title>
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #080808;
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+
+        /* ==========================================
+           NAVBAR
+        ========================================== */
+
+        .navbar {
+            height: 78px;
+            border-bottom: 1px solid #252525;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 6%;
+            background: #090909;
+        }
+
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+
+        .logo-image {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+
+        .logo-text {
+            display: flex;
+            flex-direction: column;
+        }
+
+
+        .logo-text strong {
+            font-size: 20px;
+            letter-spacing: 3px;
+            color: #fff;
+        }
+
+
+        .logo-text span {
+            font-size: 9px;
+            letter-spacing: 5px;
+            color: #d8b42c;
+            margin-top: 3px;
+        }
+
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+
+        nav a {
+            text-decoration: none;
+            color: #c8c8c8;
+            font-size: 13px;
+            transition: 0.2s;
+        }
+
+
+        nav a:hover {
+            color: #d8b42c;
+        }
+
+
+        .nav-button {
+            text-decoration: none;
+            border: 1px solid #d8b42c;
+            color: #d8b42c;
+            padding: 13px 25px;
+            font-size: 12px;
+            letter-spacing: 1px;
+            transition: 0.2s;
+        }
+
+
+        .nav-button:hover {
+            background: #d8b42c;
+            color: #000;
+        }
+
+
+        /* ==========================================
+           PAGE
+        ========================================== */
+
+        .page {
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 90px 20px 110px;
+        }
+
+
+        /* ==========================================
+           HEADER
+        ========================================== */
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+
+        .page-header span {
+            display: block;
+            color: #d8b42c;
+            font-size: 11px;
+            letter-spacing: 5px;
+            margin-bottom: 14px;
+        }
+
+
+        .page-header h1 {
+            font-size: 48px;
+            letter-spacing: -1px;
+        }
+
+
+        .page-header p {
+            margin-top: 15px;
+            color: #888;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+
+        /* ==========================================
+           LOADING
+        ========================================== */
+
+        #loading {
+            text-align: center;
+            padding: 60px 20px;
+            color: #888;
+        }
+
+
+        .loading-circle {
+            width: 45px;
+            height: 45px;
+            border: 3px solid #292929;
+            border-top-color: #d8b42c;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            animation: spin 1s linear infinite;
+        }
+
+
+        @keyframes spin {
+
+            to {
+                transform: rotate(360deg);
+            }
+
+        }
+
+
+        /* ==========================================
+           REVIEW CARD
+        ========================================== */
+
+        .review-card {
+            display: none;
+            background: #101010;
+            border: 1px solid #292929;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 25px 70px rgba(0,0,0,0.35);
+        }
+
+
+        /* ==========================================
+           TOP SUCCESS AREA
+        ========================================== */
+
+        .success-area {
+            text-align: center;
+            padding: 42px 30px;
+            border-bottom: 1px solid #292929;
+            background:
+                radial-gradient(
+                    circle at center,
+                    rgba(216,180,44,0.08),
+                    transparent 60%
+                );
+        }
+
+
+        .success-icon {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            border: 2px solid #d8b42c;
+            color: #d8b42c;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+
+        .success-area h2 {
+            font-size: 25px;
+            margin-bottom: 10px;
+        }
+
+
+        .success-area p {
+            color: #888;
+            font-size: 13px;
+            line-height: 1.7;
+            max-width: 560px;
+            margin: auto;
+        }
+
+
+        /* ==========================================
+           BOOKING ID
+        ========================================== */
+
+        .booking-id-box {
+            margin: 25px 30px 0;
+            padding: 18px 20px;
+            background: #0a0a0a;
+            border: 1px solid rgba(216,180,44,0.25);
+            text-align: center;
+        }
+
+
+        .booking-id-box span {
+            display: block;
+            color: #777;
+            font-size: 9px;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+
+        .booking-id-box strong {
+            color: #d8b42c;
+            font-size: 18px;
+            letter-spacing: 2px;
+        }
+
+
+        /* ==========================================
+           DETAILS
+        ========================================== */
+
+        .details-title {
+            padding: 25px 30px 15px;
+            color: #d8b42c;
+            font-size: 10px;
+            letter-spacing: 3px;
+            font-weight: bold;
+        }
+
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+
+        .detail {
+            padding: 22px 30px;
+            border-top: 1px solid #292929;
+        }
+
+
+        .detail:nth-child(odd) {
+            border-right: 1px solid #292929;
+        }
+
+
+        .detail-label {
+            display: block;
+            color: #666;
+            font-size: 9px;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+
+
+        .detail-value {
+            color: #fff;
+            font-size: 15px;
+        }
+
+
+        .detail-value.amount {
+            color: #d8b42c;
+            font-size: 21px;
+            font-weight: bold;
+        }
+
+
+        /* ==========================================
+           STATUS
+        ========================================== */
+
+        .status-section {
+            margin: 30px;
+            padding: 25px;
+            border: 1px solid #5e5120;
+            background: rgba(216,180,44,0.035);
+        }
+
+
+        .status-label {
+            color: #d8b42c;
+            font-size: 9px;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+
+        .status-section h3 {
+            color: #e7c84a;
+            font-size: 17px;
+            margin-bottom: 10px;
+        }
+
+
+        .status-section p {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+
+        .status-badge {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 8px 15px;
+            border: 1px solid #e7c84a;
+            color: #e7c84a;
+            font-size: 10px;
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+
+        /* ==========================================
+           APPROVED
+        ========================================== */
+
+        .approved {
+            border-color: #295b40;
+            background: rgba(50,180,100,0.035);
+        }
+
+
+        .approved h3 {
+            color: #58d68d;
+        }
+
+
+        .approved .status-badge {
+            color: #58d68d;
+            border-color: #58d68d;
+        }
+
+
+        /* ==========================================
+           REJECTED
+        ========================================== */
+
+        .rejected {
+            border-color: #6b2929;
+            background: rgba(255,70,70,0.035);
+        }
+
+
+        .rejected h3 {
+            color: #ff5252;
+        }
+
+
+        .rejected .status-badge {
+            color: #ff5252;
+            border-color: #ff5252;
+        }
+
+
+        .reason-box {
+            margin-top: 15px;
+            padding: 15px;
+            background: #151515;
+            border-left: 3px solid #ff5252;
+            color: #ddd;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+
+        /* ==========================================
+           ACTIONS
+        ========================================== */
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            padding: 0 30px 30px;
+        }
+
+
+        .action-button {
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            padding: 15px 20px;
+            border: 1px solid #d8b42c;
+            color: #d8b42c;
+            font-size: 11px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            transition: 0.2s;
+        }
+
+
+        .action-button:hover {
+            background: #d8b42c;
+            color: #000;
+        }
+
+
+        .action-button.primary {
+            background: #d8b42c;
+            color: #000;
+        }
+
+
+        .action-button.primary:hover {
+            background: #edca3d;
+        }
+
+
+        /* ==========================================
+           ERROR
+        ========================================== */
+
+        #errorBox {
+            display: none;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid #6b2929;
+            background: #101010;
+        }
+
+
+        #errorBox h3 {
+            color: #ff5252;
+            margin-bottom: 10px;
+        }
+
+
+        #errorBox p {
+            color: #999;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+
+        /* ==========================================
+           FOOTER
+        ========================================== */
+
+        footer {
+            border-top: 1px solid #252525;
+            padding: 35px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #777;
+            font-size: 12px;
+            background: #090909;
+        }
+
+
+        .footer-brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+
+        .footer-brand img {
+            width: 48px;
+            height: 48px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+
+        .footer-brand strong {
+            color: #fff;
+        }
+
+
+        .footer-brand p {
+            margin-top: 5px;
+        }
+
+
+        /* ==========================================
+           MOBILE
+        ========================================== */
+
+        @media (max-width: 800px) {
+
+            .navbar {
+                padding: 0 20px;
+            }
+
+
+            nav {
+                display: none;
+            }
+
+
+            .page {
+                padding: 65px 15px 80px;
+            }
+
+
+            .page-header h1 {
+                font-size: 38px;
+            }
+
+        }
+
+
+        @media (max-width: 600px) {
+
+            .navbar {
+                height: 70px;
+            }
+
+
+            .logo-image {
+                width: 42px;
+                height: 42px;
+            }
+
+
+            .nav-button {
+                padding: 10px 15px;
+            }
+
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+
+            .success-area {
+                padding: 35px 20px;
+            }
+
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .detail:nth-child(odd) {
+                border-right: none;
+            }
+
+
+            .detail {
+                padding: 20px;
+            }
+
+
+            .booking-id-box {
+                margin-left: 20px;
+                margin-right: 20px;
+            }
+
+
+            .details-title {
+                padding-left: 20px;
+            }
+
+
+            .status-section {
+                margin: 20px;
+            }
+
+
+            .actions {
+                flex-direction: column;
+                padding-left: 20px;
+                padding-right: 20px;
+            }
+
+
+            footer {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="/qmyy-premium.css?v=3">
+    <link rel="stylesheet" href="/qmyy-refinement.css?v=7">
+    <script src="/qmyy-language.js?v=9"></script>
+    <script defer src="/qmyy-premium.js?v=3"></script>
+    <script defer src="/qmyy-receipt-download.js?v=7"></script>
+</head>
+
+
+<body data-qmyy-page="payment-review">
+
+
+    <!-- ==========================================
+         NAVBAR
+    ========================================== -->
+
+    <header class="navbar">
+
+
+        <a href="/" class="logo">
+
+            <img
+                src="/uploads/qmyy-logo.png"
+                alt="QMYY BARBER"
+                class="logo-image"
+            >
+
+            <div class="logo-text">
+
+                <strong>
+                    QMYY
+                </strong>
+
+                <span>
+                    BARBER
+                </span>
+
+            </div>
+
+        </a>
+
+
+        <nav>
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/#services">
+                Services
+            </a>
+
+            <a href="/#barbers">
+                Barbers
+            </a>
+
+            <a href="/#about">
+                About
+            </a>
+
+            <a href="/#contact">
+                Contact
+            </a>
+
+        </nav>
+
+
+        <a
+            href="/booking.html"
+            class="nav-button"
+        >
+            BOOK NOW
+        </a>
+
+
+    </header>
+
+
+
+    <!-- ==========================================
+         MAIN
+    ========================================== -->
+
+    <main class="page">
+
+
+        <div class="page-header">
+
+            <span>
+                QMYY BARBER
+            </span>
+
+            <h1>
+                PAYMENT REVIEW
+            </h1>
+
+            <p>
+                Your payment receipt has been received.
+                Please keep your Booking ID for future reference.
+            </p>
+
+        </div>
+
+
+
+        <!-- ======================================
+             LOADING
+        ====================================== -->
+
+        <div id="loading">
+
+            <div class="loading-circle"></div>
+
+            Loading booking information...
+
+        </div>
+
+
+
+        <!-- ======================================
+             ERROR
+        ====================================== -->
+
+        <div id="errorBox">
+
+            <h3>
+                BOOKING NOT FOUND
+            </h3>
+
+            <p id="errorMessage">
+                Unable to load your booking information.
+            </p>
+
+            <br>
+
+            <a
+                href="/booking.html"
+                class="action-button primary"
+            >
+                MAKE NEW BOOKING
+            </a>
+
+        </div>
+
+
+
+        <!-- ======================================
+             REVIEW CARD
+        ====================================== -->
+
+        <div
+            id="reviewCard"
+            class="review-card"
+        >
+
+
+            <!-- SUCCESS -->
+
+            <div class="success-area">
+
+                <div class="success-icon">
+                    ✓
+                </div>
+
+                <h2>
+                    PAYMENT SUBMITTED
+                </h2>
+
+                <p>
+                    Your payment receipt has been successfully
+                    submitted to QMYY BARBER.
+                </p>
+
+            </div>
+
+
+
+            <!-- BOOKING ID -->
+
+            <div class="booking-id-box">
+
+                <span>
+                    YOUR BOOKING ID
+                </span>
+
+                <strong id="bookingId">
+                    -
+                </strong>
+
+            </div>
+
+
+
+            <!-- DETAILS -->
+
+            <div class="details-title">
+                BOOKING DETAILS
+            </div>
+
+
+            <div class="details-grid">
+
+
+                <div class="detail">
+
+                    <span class="detail-label">
+                        CUSTOMER
+                    </span>
+
+                    <div
+                        id="customer"
+                        class="detail-value"
+                    >
+                        -
+                    </div>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <span class="detail-label">
+                        SERVICE
+                    </span>
+
+                    <div
+                        id="service"
+                        class="detail-value"
+                    >
+                        -
+                    </div>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <span class="detail-label">
+                        BARBER
+                    </span>
+
+                    <div
+                        id="barber"
+                        class="detail-value"
+                    >
+                        -
+                    </div>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <span class="detail-label">
+                        DATE
+                    </span>
+
+                    <div
+                        id="bookingDate"
+                        class="detail-value"
+                    >
+                        -
+                    </div>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <span class="detail-label">
+                        TIME
+                    </span>
+
+                    <div
+                        id="bookingTime"
+                        class="detail-value"
+                    >
+                        -
+                    </div>
+
+                </div>
+
+
+                <div class="detail">
+
+                    <span class="detail-label">
+                        TOTAL PAYMENT
+                    </span>
+
+                    <div
+                        id="amount"
+                        class="detail-value amount"
+                    >
+                        RM0.00
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+
+<section class="qmyy-downloads" id="bookingDownloads" hidden>
+    <h3>Download your receipt</h3>
+    <p>The combined receipt includes the booking QR and your payment proof. The same QR can be used after the booking is approved.</p>
+    <div>
+        <a data-receipt-format="pdf" href="#">Download PDF</a>
+        <a data-receipt-format="image" href="#">Download image</a>
+    </div>
+    <p id="receiptDownloadStatus" role="status"></p>
+</section>
+
+            <!-- ==================================
+                 STATUS
+            ================================== -->
+
+            <div
+                id="statusSection"
+                class="status-section"
+            >
+
+                <div class="status-label">
+                    BOOKING STATUS
+                </div>
+
+
+                <h3 id="statusTitle">
+                    PAYMENT UNDER REVIEW
+                </h3>
+
+
+                <p id="statusText">
+                    Your payment receipt has been received.
+                    Please wait while our admin verifies your payment.
+                </p>
+
+
+                <div
+                    id="statusBadge"
+                    class="status-badge"
+                >
+                    PENDING
+
+                </div>
+
+
+                <div
+                    id="reasonBox"
+                    class="reason-box"
+                    style="display:none;"
+                >
+                </div>
+
+            </div>
+
+
+
+            <!-- ==================================
+                 ACTIONS
+            ================================== -->
+
+            <div class="actions">
+
+
+                <a
+                    href="/my-booking.html"
+                    class="action-button primary"
+                >
+                    CHECK MY BOOKING
+                </a>
+
+
+                <a
+                    href="/"
+                    class="action-button"
+                >
+                    BACK TO HOME
+                </a>
+
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+
+    <footer>
+
+
+        <div class="footer-brand">
+
+            <img
+                src="/uploads/qmyy-logo.png"
+                alt="QMYY BARBER"
+            >
+
+            <div>
+
+                <strong>
+                    QMYY BARBER
+                </strong>
+
+                <p>
+                    Sharp Look. Fresh Confidence.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <div>
+            ✉ adamhakimi.timescollege@gmail.com
+        </div>
+
+
+    </footer>
+
+
+
+    <!-- ==========================================
+         JAVASCRIPT
+    ========================================== -->
+
+    <script>
+
+
+        // ==========================================
+        // GET BOOKING ID
+        // ==========================================
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        const bookingId =
+            params.get("bookingId");
+
+
+
+        // ==========================================
+        // ELEMENTS
+        // ==========================================
+
+        const loading =
+            document.getElementById(
+                "loading"
+            );
+
+
+        const reviewCard =
+            document.getElementById(
+                "reviewCard"
+            );
+
+
+        const errorBox =
+            document.getElementById(
+                "errorBox"
+            );
+
+
+        const errorMessage =
+            document.getElementById(
+                "errorMessage"
+            );
+
+
+
+        // ==========================================
+        // FORMAT DATE
+        // ==========================================
+
+        function formatDate(
+            dateValue
+        ) {
+
+            if (!dateValue) {
+
+                return "-";
+
+            }
+
+
+            const parts =
+                String(
+                    dateValue
+                ).split("-");
+
+
+            if (
+                parts.length === 3
+            ) {
+
+                const year =
+                    Number(parts[0]);
+
+
+                const month =
+                    Number(parts[1]);
+
+
+                const day =
+                    Number(parts[2]);
+
+
+                if (
+                    year &&
+                    month &&
+                    day
+                ) {
+
+                    const date =
+                        new Date(
+                            year,
+                            month - 1,
+                            day
+                        );
+
+
+                    return date.toLocaleDateString(
+                        qmyyLanguage.locale,
+                        {
+                            day: "2-digit",
+                            month: "long",
+                            year: "numeric"
+                        }
+                    );
+
+                }
+
+            }
+
+
+            return dateValue;
+
+        }
+
+
+
+        // ==========================================
+        // FORMAT TIME
+        // ==========================================
+
+        function formatTime(
+            timeValue
+        ) {
+
+            if (!timeValue) {
+
+                return "-";
+
+            }
+
+
+            return timeValue;
+
+        }
+
+
+
+        // ==========================================
+        // UPDATE STATUS
+        // ==========================================
+
+        function updateStatus(
+            status,
+            rejectionReason
+        ) {
+
+
+            const statusSection =
+                document.getElementById(
+                    "statusSection"
+                );
+
+
+            const statusTitle =
+                document.getElementById(
+                    "statusTitle"
+                );
+
+
+            const statusText =
+                document.getElementById(
+                    "statusText"
+                );
+
+
+            const statusBadge =
+                document.getElementById(
+                    "statusBadge"
+                );
+
+
+            const reasonBox =
+                document.getElementById(
+                    "reasonBox"
+                );
+
+
+            statusSection.className =
+                "status-section";
+
+
+            statusBadge.className =
+                "status-badge";
+
+
+            reasonBox.style.display =
+                "none";
+
+
+            reasonBox.textContent =
+                "";
+
+
+
+            // ==================================
+            // PENDING
+            // ==================================
+
+            if (
+                status === "PENDING"
+            ) {
+
+                statusTitle.textContent =
+                    "PAYMENT UNDER REVIEW";
+
+
+                statusText.textContent =
+                    "Your payment receipt has been received. " +
+                    "Please wait while our admin verifies your payment.";
+
+
+                statusBadge.textContent =
+                    "PENDING";
+
+
+                return;
+
+            }
+
+
+
+            // ==================================
+            // APPROVED
+            // ==================================
+
+            if (
+                status === "APPROVED"
+            ) {
+
+                statusSection.classList.add(
+                    "approved"
+                );
+
+
+                statusTitle.textContent =
+                    "BOOKING CONFIRMED";
+
+
+                statusText.textContent =
+                    "Your payment has been approved. " +
+                    "Your appointment is now confirmed. " +
+                    "We look forward to seeing you at QMYY BARBER.";
+
+
+                statusBadge.textContent =
+                    "APPROVED";
+
+
+                statusBadge.classList.add(
+                    "approved"
+                );
+
+
+                return;
+
+            }
+
+
+
+            // ==================================
+            // REJECTED
+            // ==================================
+
+            if (
+                status === "REJECTED"
+            ) {
+
+                statusSection.classList.add(
+                    "rejected"
+                );
+
+
+                statusTitle.textContent =
+                    "PAYMENT NOT VERIFIED";
+
+
+                statusText.textContent =
+                    "Your payment could not be verified. " +
+                    "Please check the reason below.";
+
+
+                statusBadge.textContent =
+                    "REJECTED";
+
+
+                statusBadge.classList.add(
+                    "rejected"
+                );
+
+
+                if (
+                    rejectionReason
+                ) {
+
+                    reasonBox.style.display =
+                        "block";
+
+
+                    reasonBox.textContent =
+                        "Reason: " +
+                        rejectionReason;
+
+                }
+
+
+                return;
+
+            }
+
+
+
+            // ==================================
+            // CANCELLED
+            // ==================================
+
+            if (
+                status === "CANCELLED"
+            ) {
+
+                statusTitle.textContent =
+                    "BOOKING CANCELLED";
+
+
+                statusText.textContent =
+                    "This booking has been cancelled.";
+
+
+                statusBadge.textContent =
+                    "CANCELLED";
+
+
+                return;
+
+            }
+
+
+
+            // ==================================
+            // UNKNOWN
+            // ==================================
+
+            statusTitle.textContent =
+                "BOOKING STATUS";
+
+
+            statusText.textContent =
+                "Current booking status: " +
+                status;
+
+
+            statusBadge.textContent =
+                status;
+
+        }
+
+
+
+        // ==========================================
+        // AUTO REFRESH STATUS
+        // ==========================================
+
+        let statusRefreshTimer = null;
+
+        function startStatusAutoRefresh() {
+
+            // Jangan buat timer berganda
+            if (statusRefreshTimer) {
+                clearInterval(statusRefreshTimer);
+            }
+
+            statusRefreshTimer = setInterval(
+                refreshBookingStatus,
+                5000
+            );
+        }
+
+
+        function stopStatusAutoRefresh() {
+
+            if (statusRefreshTimer) {
+                clearInterval(statusRefreshTimer);
+                statusRefreshTimer = null;
+            }
+
+        }
+
+
+        async function refreshBookingStatus() {
+
+            if (!bookingId) {
+                return;
+            }
+
+            try {
+
+                const response =
+                    await fetch(
+                        `/api/bookings/${encodeURIComponent(
+                            bookingId
+                        )}`,
+                        {
+                            cache: "no-store"
+                        }
+                    );
+
+
+                if (!response.ok) {
+                    return;
+                }
+
+
+                const result =
+                    await response.json();
+
+
+                if (
+                    !result.success ||
+                    !result.booking
+                ) {
+                    return;
+                }
+
+
+                const booking =
+                    result.booking;
+
+
+                // Update maklumat booking jika ada perubahan
+                document.getElementById(
+                    "customer"
+                ).textContent =
+                    booking.full_name || "-";
+
+
+                document.getElementById(
+                    "service"
+                ).textContent =
+                    booking.service || "-";
+
+
+                document.getElementById(
+                    "barber"
+                ).textContent =
+                    booking.barber || "-";
+
+
+                document.getElementById(
+                    "bookingDate"
+                ).textContent =
+                    formatDate(
+                        booking.booking_date
+                    );
+
+
+                document.getElementById(
+                    "bookingTime"
+                ).textContent =
+                    formatTime(
+                        booking.booking_time
+                    );
+
+
+                document.getElementById(
+                    "amount"
+                ).textContent =
+                    `RM${Number(
+                        booking.amount || 0
+                    ).toFixed(2)}`;
+
+
+                const currentStatus =
+                    String(
+                        booking.status ||
+                        "PENDING"
+                    ).toUpperCase();
+
+
+                updateStatus(
+                    currentStatus,
+                    booking.rejection_reason || ""
+                );
+
+
+                // Simpan status terkini
+                localStorage.setItem(
+                    "qmyyBooking",
+                    JSON.stringify(
+                        booking
+                    )
+                );
+
+
+                // Bila admin sudah approve/reject/cancel,
+                // hentikan auto-refresh.
+                if (
+                    currentStatus !== "PENDING"
+                ) {
+                    stopStatusAutoRefresh();
+                }
+
+            } catch (error) {
+
+                console.log(
+                    "AUTO REFRESH STATUS:",
+                    error
+                );
+
+            }
+
+        }
+
+
+        // ==========================================
+        // LOAD BOOKING
+        // ==========================================
+
+        async function loadBooking() {
+
+
+            if (!bookingId) {
+
+                loading.style.display =
+                    "none";
+
+
+                errorBox.style.display =
+                    "block";
+
+
+                errorMessage.textContent =
+                    "Booking ID tidak dijumpai. Sila semak semula Booking ID anda.";
+
+
+                return;
+
+            }
+
+
+            try {
+
+
+                const response =
+                    await fetch(
+                        `/api/bookings/${encodeURIComponent(
+                            bookingId
+                        )}`
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (
+                    !response.ok ||
+                    !result.success ||
+                    !result.booking
+                ) {
+
+                    throw new Error(
+                        result.message ||
+                        "Booking tidak dijumpai."
+                    );
+
+                }
+
+
+                const booking =
+                    result.booking;
+
+
+
+                // ==================================
+                // DISPLAY BOOKING
+                // ==================================
+
+                document.getElementById(
+                    "bookingId"
+                ).textContent =
+                    booking.booking_id || "-";
+
+
+                document.getElementById(
+                    "customer"
+                ).textContent =
+                    booking.full_name || "-";
+
+
+                document.getElementById(
+                    "service"
+                ).textContent =
+                    booking.service || "-";
+
+
+                document.getElementById(
+                    "barber"
+                ).textContent =
+                    booking.barber || "-";
+
+
+                document.getElementById(
+                    "bookingDate"
+                ).textContent =
+                    formatDate(
+                        booking.booking_date
+                    );
+
+
+                document.getElementById(
+                    "bookingTime"
+                ).textContent =
+                    formatTime(
+                        booking.booking_time
+                    );
+
+
+                document.getElementById(
+                    "amount"
+                ).textContent =
+                    `RM${Number(
+                        booking.amount || 0
+                    ).toFixed(2)}`;
+
+
+
+                // ==================================
+                // STATUS
+                // ==================================
+
+                updateStatus(
+                    String(
+                        booking.status ||
+                        "PENDING"
+                    ).toUpperCase(),
+
+                    booking.rejection_reason ||
+                    ""
+                );
+
+
+
+                // ==================================
+                // SAVE BOOKING
+                // ==================================
+
+                localStorage.setItem(
+                    "qmyyBooking",
+                    JSON.stringify(
+                        booking
+                    )
+                );
+
+
+
+                // ==================================
+                // SHOW PAGE
+                // ==================================
+
+                loading.style.display =
+                    "none";
+
+
+                reviewCard.style.display =
+                    "block";
+
+
+                // ==================================
+                // AUTO REFRESH STATUS
+                // ==================================
+                // Semak status booking setiap 5 saat.
+                // Jadi customer tidak perlu tekan
+                // refresh browser selepas admin
+                // APPROVE / REJECT booking.
+                const initialStatus =
+                    String(
+                        booking.status ||
+                        "PENDING"
+                    ).toUpperCase();
+
+
+                if (
+                    initialStatus === "PENDING"
+                ) {
+                    startStatusAutoRefresh();
+                }
+
+
+            } catch (error) {
+
+
+                console.error(
+                    "PAYMENT REVIEW ERROR:",
+                    error
+                );
+
+
+                loading.style.display =
+                    "none";
+
+
+                errorBox.style.display =
+                    "block";
+
+
+                errorMessage.textContent =
+                    error.message ||
+                    "Booking tidak dapat dimuatkan.";
+
+            }
+
+        }
+
+
+
+        // ==========================================
+        // STOP TIMER WHEN PAGE IS LEFT
+        // ==========================================
+
+        window.addEventListener(
+            "beforeunload",
+            function () {
+                stopStatusAutoRefresh();
+            }
+        );
+
+
+        // ==========================================
+        // START
+        // ==========================================
+
+        loadBooking();
+
+
+    </script>
+
+
+</body>
+
+</html>

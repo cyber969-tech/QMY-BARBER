@@ -1,0 +1,32 @@
+{
+  "name": "qmyy-barber",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "setup": "node scripts/setup-local.js",
+    "start": "node server.js",
+    "setup:password": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File scripts/setup-password.ps1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "better-sqlite3": "^13.0.3",
+    "dotenv": "^18.0.2",
+    "express": "^5.2.1",
+    "express-session": "^1.19.0",
+    "fflate": "0.8.4",
+    "image-size": "2.3.0",
+    "jsqr": "1.4.0",
+    "multer": "^2.4.0",
+    "node-telegram-bot-api": "^2.1.0",
+    "nodemailer": "^10.0.10",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.5.438",
+    "qrcode": "1.5.4"
+  }
+}

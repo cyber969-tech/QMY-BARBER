@@ -1,0 +1,12 @@
+**
+!*.js
+!package.json
+!package-lock.json
+!public/
+!public/**
+!uploads/
+uploads/**
+!uploads/aiman-barber.png
+!uploads/danish-barber.png
+!uploads/najib-barber.png
+!uploads/qmyy-logo.png

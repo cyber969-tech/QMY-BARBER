@@ -1,0 +1,1924 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Book Appointment | QMYY BARBER
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+    <style>
+
+        /* =========================================
+           QMYY BARBER BOOKING
+        ========================================= */
+
+        .booking-logo-img {
+
+            width: 52px;
+            height: 52px;
+
+            padding: 3px;
+
+            object-fit: cover;
+
+            border-radius: 50%;
+
+            border: 1px solid #c9a227;
+
+            background: #050505;
+
+        }
+
+
+        /* =========================================
+           BARBER OPTIONS
+        ========================================= */
+
+        .barber-options {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+
+            margin-top: 15px;
+
+        }
+
+
+        .barber-option {
+
+            position: relative;
+
+            cursor: pointer;
+
+        }
+
+
+        .barber-option input {
+
+            position: absolute;
+
+            opacity: 0;
+
+            pointer-events: none;
+
+        }
+
+
+        .barber-choice {
+
+            display: block;
+
+            overflow: hidden;
+
+            border: 1px solid #292929;
+
+            background: #111;
+
+            transition: .25s ease;
+
+        }
+
+
+        .barber-choice img {
+
+            width: 100%;
+
+            height: 180px;
+
+            display: block;
+
+            object-fit: cover;
+
+            transition: .3s ease;
+
+        }
+
+
+        .barber-choice-info {
+
+            padding: 15px;
+
+        }
+
+
+        .barber-choice-info strong {
+
+            display: block;
+
+            color: #fff;
+
+            font-size: 14px;
+
+            letter-spacing: 1px;
+
+        }
+
+
+        .barber-choice-info span {
+
+            display: block;
+
+            margin-top: 6px;
+
+            color: #999;
+
+            font-size: 11px;
+
+        }
+
+
+        .barber-option:hover .barber-choice {
+
+            border-color: #c9a227;
+
+            transform: translateY(-2px);
+
+        }
+
+
+        .barber-option:hover img {
+
+            transform: scale(1.04);
+
+        }
+
+
+        .barber-option input:checked + .barber-choice {
+
+            border-color: #dcb52f;
+
+            box-shadow:
+                0 0 0 1px #dcb52f,
+                0 15px 35px rgba(0,0,0,.3);
+
+        }
+
+
+        .barber-option input:checked + .barber-choice
+        .barber-choice-info {
+
+            background: #18130a;
+
+        }
+
+
+        .selected-barber {
+
+            margin-top: 12px;
+
+            color: #dcb52f;
+
+            font-size: 12px;
+
+            letter-spacing: 1px;
+
+            min-height: 18px;
+
+        }
+
+
+        /* =========================================
+           TIME SLOT
+        ========================================= */
+
+        .availability-status {
+
+            margin-top: 10px;
+
+            min-height: 20px;
+
+            color: #888;
+
+            font-size: 11px;
+
+            letter-spacing: .5px;
+
+        }
+
+
+        .availability-status.loading {
+
+            color: #dcb52f;
+
+        }
+
+
+        .availability-status.success {
+
+            color: #8fbf8f;
+
+        }
+
+
+        .availability-status.error {
+
+            color: #d77;
+
+        }
+
+
+        #bookingTime option:disabled {
+
+            color: #777;
+
+            background: #1a1a1a;
+
+        }
+
+
+        #bookingTime option.booked-option {
+
+            color: #777;
+
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 700px) {
+
+            .barber-options {
+
+                grid-template-columns: 1fr;
+
+            }
+
+
+            .barber-choice img {
+
+                height: 230px;
+
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .booking-logo-img {
+
+                width: 48px;
+
+                height: 48px;
+
+            }
+
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="/qmyy-premium.css?v=3">
+    <link rel="stylesheet" href="/qmyy-refinement.css?v=6">
+    <script src="/qmyy-language.js?v=3"></script>
+    <script defer src="/qmyy-premium.js?v=3"></script>
+</head>
+
+
+<body data-qmyy-page="booking">
+
+
+    <!-- =========================================
+         NAVBAR
+    ========================================= -->
+
+    <header class="navbar">
+
+
+        <a
+            href="/"
+            class="logo"
+        >
+
+            <span class="logo-mark">
+
+                <img
+                    src="/uploads/qmyy-logo.png"
+                    alt="QMYY BARBER"
+                    class="booking-logo-img"
+                >
+
+            </span>
+
+
+            <div class="logo-text">
+
+                <strong>
+                    QMYY
+                </strong>
+
+                <span>
+                    BARBER
+                </span>
+
+            </div>
+
+        </a>
+
+
+
+        <nav>
+
+            <a href="/">
+                Home
+            </a>
+
+            <a href="/#services">
+                Services
+            </a>
+
+            <a href="/#barbers">
+                Barbers
+            </a>
+
+            <a href="/#about">
+                About
+            </a>
+
+            <a href="/#contact">
+                Contact
+            </a>
+
+            <a href="/my-booking.html">
+                My Booking
+            </a>
+
+        </nav>
+
+
+
+        <a
+            href="/booking.html"
+            class="nav-button"
+        >
+            BOOK NOW
+        </a>
+
+
+    </header>
+
+
+
+    <!-- =========================================
+         BOOKING PAGE
+    ========================================= -->
+
+    <main class="booking-page">
+
+
+        <div class="booking-header">
+
+
+            <span>
+                QMYY BARBER
+            </span>
+
+
+            <h1>
+                BOOK YOUR APPOINTMENT
+            </h1>
+
+
+            <p>
+                Choose your service, barber, date and time.
+            </p>
+
+
+        </div>
+
+
+
+        <form
+            class="booking-form"
+            id="bookingForm"
+        >
+
+
+            <!-- =================================
+                 01 SERVICE
+            ================================= -->
+
+            <div class="form-section">
+
+
+                <div class="form-number">
+                    01
+                </div>
+
+
+                <div class="form-content">
+
+
+                    <label>
+                        SELECT SERVICE
+                    </label>
+
+
+                    <select
+                        id="service"
+                        name="service"
+                        required
+                    >
+
+                        <option value="">
+                            Choose a service
+                        </option>
+
+
+                        <option
+                            value="Haircut"
+                            data-price="25"
+                        >
+                            Haircut — RM25
+                        </option>
+
+
+                        <option
+                            value="Haircut + Wash"
+                            data-price="35"
+                        >
+                            Haircut + Wash — RM35
+                        </option>
+
+
+                        <option
+                            value="Haircut + Styling"
+                            data-price="40"
+                        >
+                            Haircut + Styling — RM40
+                        </option>
+
+
+                    </select>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================
+                 02 BARBER
+            ================================= -->
+
+            <div class="form-section">
+
+
+                <div class="form-number">
+                    02
+                </div>
+
+
+                <div class="form-content">
+
+
+                    <label>
+                        SELECT BARBER
+                    </label>
+
+
+                    <div class="barber-options">
+
+
+                        <!-- DANISH -->
+
+                        <label class="barber-option">
+
+                            <input
+                                type="radio"
+                                name="barber"
+                                value="Danish Barber"
+                                required
+                            >
+
+
+                            <span class="barber-choice">
+
+
+                                <img
+                                    src="/uploads/danish-barber.png"
+                                    alt="Danish Barber"
+                                >
+
+
+                                <span class="barber-choice-info">
+
+                                    <strong>
+                                        DANISH
+                                    </strong>
+
+                                    <span class="qmyy-profile"><strong>Consistent style</strong><span>Choose Danish if you want to keep your usual haircut looking neat and refreshed.</span></span>
+
+                                </span>
+
+
+                            </span>
+
+                        </label>
+
+
+
+                        <!-- NAJIB -->
+
+                        <label class="barber-option">
+
+                            <input
+                                type="radio"
+                                name="barber"
+                                value="Najib Barber"
+                            >
+
+
+                            <span class="barber-choice">
+
+
+                                <img
+                                    src="/uploads/najib-barber.png"
+                                    alt="Najib Barber"
+                                >
+
+
+                                <span class="barber-choice-info">
+
+                                    <strong>
+                                        NAJIB
+                                    </strong>
+
+                                    <span class="qmyy-profile"><strong>A fresh direction</strong><span>Choose Najib if you want to talk through a new look before deciding on your cut.</span></span>
+
+                                </span>
+
+
+                            </span>
+
+                        </label>
+
+
+
+                        <!-- AIMAN -->
+
+                        <label class="barber-option">
+
+                            <input
+                                type="radio"
+                                name="barber"
+                                value="Aiman Barber"
+                            >
+
+
+                            <span class="barber-choice">
+
+
+                                <img
+                                    src="/uploads/aiman-barber.png"
+                                    alt="Aiman Barber"
+                                >
+
+
+                                <span class="barber-choice-info">
+
+                                    <strong>
+                                        AIMAN
+                                    </strong>
+
+                                    <span class="qmyy-profile"><strong>Easy everyday styling</strong><span>Choose Aiman if you want a haircut that fits the way you get ready each day.</span></span>
+
+                                </span>
+
+
+                            </span>
+
+                        </label>
+
+
+                    </div>
+
+
+                    <div
+                        class="selected-barber"
+                        id="selectedBarber"
+                    ></div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================
+                 03 DATE
+            ================================= -->
+
+            <div class="form-section">
+
+
+                <div class="form-number">
+                    03
+                </div>
+
+
+                <div class="form-content">
+
+
+                    <label>
+                        SELECT DATE
+                    </label>
+
+
+                    <input
+                        type="date"
+                        id="bookingDate"
+                        name="booking_date"
+                        required
+                    >
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================
+                 04 TIME
+            ================================= -->
+
+            <div class="form-section">
+
+
+                <div class="form-number">
+                    04
+                </div>
+
+
+                <div class="form-content">
+
+
+                    <label>
+                        SELECT TIME
+                    </label>
+
+
+                    <select
+                        id="bookingTime"
+                        name="booking_time"
+                        required
+                        disabled
+                    >
+
+                        <option value="">
+                            Select barber and date first
+                        </option>
+
+
+                    </select>
+
+
+                    <div
+                        id="availabilityStatus"
+                        class="availability-status"
+                    ></div>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================
+                 CUSTOMER DETAILS
+            ================================= -->
+
+            <div class="customer-details">
+
+
+                <div class="form-title">
+                    YOUR DETAILS
+                </div>
+
+
+
+                <div class="input-grid">
+
+
+                    <div class="input-group">
+
+
+                        <label>
+                            FULL NAME
+                        </label>
+
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="full_name"
+                            placeholder="Enter your name"
+                            required
+                        >
+
+
+                    </div>
+
+
+
+                    <div class="input-group">
+
+
+                        <label>
+                            PHONE NUMBER
+                        </label>
+
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="01X-XXXXXXX"
+                            required
+                        >
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <div class="input-group">
+
+
+                    <label>
+                        EMAIL ADDRESS
+                    </label>
+
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="example@gmail.com"
+                        required
+                    >
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================
+                 SUMMARY
+            ================================= -->
+
+            <div class="booking-summary">
+
+
+                <div>
+
+                    <span>
+                        ESTIMATED TOTAL
+                    </span>
+
+
+                    <strong id="totalAmount">
+                        RM25.00
+                    </strong>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="gold-button"
+                    id="continueButton"
+                >
+                    CONTINUE TO PAYMENT
+                </button>
+
+
+            </div>
+
+
+        </form>
+
+
+    </main>
+
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+
+    <footer>
+
+
+        <div class="footer-logo">
+
+            <img
+                src="/uploads/qmyy-logo.png"
+                alt="QMYY BARBER"
+                style="
+                    width:100%;
+                    height:100%;
+                    object-fit:cover;
+                    border-radius:50%;
+                "
+            >
+
+        </div>
+
+
+
+        <div>
+
+            <strong>
+                QMYY BARBER
+            </strong>
+
+
+            <p>
+                Sharp Look. Fresh Confidence.
+            </p>
+
+        </div>
+
+
+
+        <div class="footer-contact">
+
+            <p>
+                ✉ adamhakimi.timescollege@gmail.com
+            </p>
+
+        </div>
+
+
+    </footer>
+
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
+    <script>
+
+
+        /* =========================================
+           ELEMENTS
+        ========================================= */
+
+        const bookingForm =
+            document.getElementById(
+                "bookingForm"
+            );
+
+
+        const serviceSelect =
+            document.getElementById(
+                "service"
+            );
+
+
+        const totalAmount =
+            document.getElementById(
+                "totalAmount"
+            );
+
+
+        const continueButton =
+            document.getElementById(
+                "continueButton"
+            );
+
+
+        const bookingDate =
+            document.getElementById(
+                "bookingDate"
+            );
+
+
+        const bookingTime =
+            document.getElementById(
+                "bookingTime"
+            );
+
+
+        const selectedBarber =
+            document.getElementById(
+                "selectedBarber"
+            );
+
+
+        const availabilityStatus =
+            document.getElementById(
+                "availabilityStatus"
+            );
+
+
+        const barberInputs =
+            document.querySelectorAll(
+                'input[name="barber"]'
+            );
+
+
+
+        /* =========================================
+           TIME SLOTS
+        ========================================= */
+
+        const TIME_SLOTS = [
+
+            "10:00 AM",
+
+            "10:30 AM",
+
+            "11:00 AM",
+
+            "11:30 AM",
+
+            "12:00 PM",
+
+            "12:30 PM",
+
+            "2:00 PM",
+
+            "2:30 PM",
+
+            "3:00 PM",
+
+            "3:30 PM",
+
+            "4:00 PM",
+
+            "4:30 PM",
+
+            "5:00 PM",
+
+            "5:30 PM",
+
+            "6:00 PM",
+
+            "6:30 PM",
+
+            "7:00 PM",
+
+            "7:30 PM",
+
+            "8:00 PM"
+
+        ];
+
+
+
+        /* =========================================
+           MINIMUM DATE
+        ========================================= */
+
+        const today =
+            new Date();
+
+
+        const year =
+            today.getFullYear();
+
+
+        const month =
+            String(
+                today.getMonth() + 1
+            ).padStart(
+                2,
+                "0"
+            );
+
+
+        const day =
+            String(
+                today.getDate()
+            ).padStart(
+                2,
+                "0"
+            );
+
+
+        bookingDate.min =
+            `${year}-${month}-${day}`;
+
+
+
+        /* =========================================
+           RESET TIME DROPDOWN
+        ========================================= */
+
+        function resetTimeSlots() {
+
+
+            bookingTime.innerHTML = `
+
+                <option value="">
+                    Select barber and date first
+                </option>
+
+            `;
+
+
+            bookingTime.disabled =
+                true;
+
+
+            availabilityStatus.textContent =
+                "";
+
+
+            availabilityStatus.className =
+                "availability-status";
+
+
+        }
+
+
+
+        /* =========================================
+           CREATE NORMAL TIME SLOTS
+        ========================================= */
+
+        function createTimeSlots(
+            bookedTimes = []
+        ) {
+
+
+            bookingTime.innerHTML = "";
+
+
+            const firstOption =
+                document.createElement(
+                    "option"
+                );
+
+
+            firstOption.value =
+                "";
+
+
+            firstOption.textContent =
+                "Choose a time";
+
+
+            bookingTime.appendChild(
+                firstOption
+            );
+
+
+
+            TIME_SLOTS.forEach(
+                function (time) {
+
+
+                    const option =
+                        document.createElement(
+                            "option"
+                        );
+
+
+                    option.value =
+                        time;
+
+
+                    const isBooked =
+                        bookedTimes.some(
+                            function (booked) {
+
+                                return normalizeTime(
+                                    booked
+                                ) ===
+                                normalizeTime(
+                                    time
+                                );
+
+                            }
+                        );
+
+
+                    if (isBooked) {
+
+
+                        option.textContent =
+                            `${time} — BOOKED`;
+
+
+                        option.disabled =
+                            true;
+
+
+                        option.classList.add(
+                            "booked-option"
+                        );
+
+
+                    } else {
+
+
+                        option.textContent =
+                            time;
+
+
+                    }
+
+
+                    bookingTime.appendChild(
+                        option
+                    );
+
+
+                }
+            );
+
+
+            bookingTime.disabled =
+                false;
+
+
+        }
+
+
+
+        /* =========================================
+           NORMALIZE TIME
+        ========================================= */
+
+        function normalizeTime(
+            time
+        ) {
+
+
+            if (!time) {
+
+                return "";
+
+            }
+
+
+            return String(time)
+
+                .trim()
+
+                .replace(
+                    /\s+/g,
+                    " "
+                )
+
+                .toUpperCase();
+
+
+        }
+
+
+
+        /* =========================================
+           GET SELECTED BARBER
+        ========================================= */
+
+        function getSelectedBarber() {
+
+
+            const selected =
+                document.querySelector(
+                    'input[name="barber"]:checked'
+                );
+
+
+            return selected
+                ? selected.value
+                : "";
+
+
+        }
+
+
+
+        /* =========================================
+           LOAD AVAILABILITY
+        ========================================= */
+
+        async function loadAvailability() {
+
+
+            const barber =
+                getSelectedBarber();
+
+
+            const date =
+                bookingDate.value;
+
+
+
+            if (
+                !barber ||
+                !date
+            ) {
+
+                resetTimeSlots();
+
+                return;
+
+            }
+
+
+
+            bookingTime.innerHTML = `
+
+                <option value="">
+                    Checking availability...
+                </option>
+
+            `;
+
+
+            bookingTime.disabled =
+                true;
+
+
+            availabilityStatus.className =
+                "availability-status loading";
+
+
+            availabilityStatus.textContent =
+                "Checking available slots...";
+
+
+
+            try {
+
+
+                const url =
+
+                    `/api/bookings/availability?barber=${encodeURIComponent(
+                        barber
+                    )}&booking_date=${encodeURIComponent(
+                        date
+                    )}`;
+
+
+
+                const response =
+                    await fetch(
+                        url
+                    );
+
+
+
+                const result =
+                    await response.json();
+
+
+
+                if (
+                    !response.ok ||
+                    !result.success
+                ) {
+
+                    throw new Error(
+                        result.message ||
+                        "Unable to check availability."
+                    );
+
+                }
+
+
+
+                const bookedTimes =
+                    Array.isArray(
+                        result.bookedTimes
+                    )
+                        ? result.bookedTimes
+                        : [];
+
+
+
+                createTimeSlots(
+                    bookedTimes
+                );
+
+
+
+                const availableCount =
+                    TIME_SLOTS.length -
+                    bookedTimes.length;
+
+
+
+                if (
+                    availableCount <= 0
+                ) {
+
+
+                    availabilityStatus.className =
+                        "availability-status error";
+
+
+                    availabilityStatus.textContent =
+                        `${barber} is fully booked for this date.`;
+
+
+
+                    bookingTime.disabled =
+                        true;
+
+
+                } else {
+
+
+                    availabilityStatus.className =
+                        "availability-status success";
+
+
+                    availabilityStatus.textContent =
+                        `${availableCount} time slot(s) available for ${barber}.`;
+
+                }
+
+
+            }
+
+
+            catch (
+                error
+            ) {
+
+
+                console.error(
+                    "Availability error:",
+                    error
+                );
+
+
+                bookingTime.innerHTML = `
+
+                    <option value="">
+                        Unable to load availability
+                    </option>
+
+                `;
+
+
+                bookingTime.disabled =
+                    true;
+
+
+                availabilityStatus.className =
+                    "availability-status error";
+
+
+                availabilityStatus.textContent =
+                    "Unable to check availability. Please try again.";
+
+
+            }
+
+
+        }
+
+
+
+        /* =========================================
+           SERVICE PRICE
+        ========================================= */
+
+        serviceSelect.addEventListener(
+            "change",
+            function () {
+
+
+                const selectedOption =
+                    this.options[
+                        this.selectedIndex
+                    ];
+
+
+                const price =
+                    selectedOption.dataset.price ||
+                    0;
+
+
+                totalAmount.textContent =
+                    `RM${Number(
+                        price
+                    ).toFixed(2)}`;
+
+
+            }
+        );
+
+
+
+        /* =========================================
+           BARBER CHANGE
+        ========================================= */
+
+        barberInputs.forEach(
+            function (input) {
+
+
+                input.addEventListener(
+                    "change",
+                    function () {
+
+
+                        selectedBarber.textContent =
+                            `✓ ${this.value} selected`;
+
+
+                        loadAvailability();
+
+
+                    }
+                );
+
+
+            }
+        );
+
+
+
+        /* =========================================
+           DATE CHANGE
+        ========================================= */
+
+        bookingDate.addEventListener(
+            "change",
+            function () {
+
+
+                loadAvailability();
+
+
+            }
+        );
+
+
+
+        /* =========================================
+           PREVENT INVALID DATE
+        ========================================= */
+
+        bookingDate.addEventListener(
+            "change",
+            function () {
+
+
+                if (
+                    this.value &&
+                    this.value < this.min
+                ) {
+
+
+                    qmyyLanguage.alert(
+                        "Please choose a valid future date."
+                    );
+
+
+                    this.value =
+                        "";
+
+
+                    resetTimeSlots();
+
+
+                }
+
+
+            }
+        );
+
+
+
+        /* =========================================
+           SUBMIT BOOKING
+        ========================================= */
+
+        bookingForm.addEventListener(
+            "submit",
+            async function (
+                event
+            ) {
+
+
+                event.preventDefault();
+
+
+
+                const serviceOption =
+                    serviceSelect.options[
+                        serviceSelect.selectedIndex
+                    ];
+
+
+
+                const amount =
+                    Number(
+                        serviceOption.dataset.price
+                    );
+
+
+
+                const selectedBarberInput =
+                    document.querySelector(
+                        'input[name="barber"]:checked'
+                    );
+
+
+
+                if (
+                    !selectedBarberInput
+                ) {
+
+
+                    qmyyLanguage.alert(
+                        "Please select a barber."
+                    );
+
+
+                    return;
+
+                }
+
+
+
+                const barber =
+                    selectedBarberInput.value;
+
+
+
+                const date =
+                    bookingDate.value;
+
+
+
+                const time =
+                    bookingTime.value;
+
+
+
+                if (!date) {
+
+
+                    qmyyLanguage.alert(
+                        "Please select a booking date."
+                    );
+
+
+                    return;
+
+                }
+
+
+
+                if (!time) {
+
+
+                    qmyyLanguage.alert(
+                        "Please select an available time slot."
+                    );
+
+
+                    return;
+
+                }
+
+
+
+                /* =================================
+                   FINAL AVAILABILITY CHECK
+                ================================= */
+
+                continueButton.disabled =
+                    true;
+
+
+                continueButton.textContent =
+                    "CHECKING SLOT...";
+
+
+
+                try {
+
+
+                    const checkUrl =
+
+                        `/api/bookings/availability?barber=${encodeURIComponent(
+                            barber
+                        )}&booking_date=${encodeURIComponent(
+                            date
+                        )}`;
+
+
+
+                    const checkResponse =
+                        await fetch(
+                            checkUrl
+                        );
+
+
+
+                    const checkResult =
+                        await checkResponse.json();
+
+
+
+                    if (
+                        !checkResponse.ok ||
+                        !checkResult.success
+                    ) {
+
+                        throw new Error(
+                            "Unable to verify the selected slot."
+                        );
+
+                    }
+
+
+
+                    const bookedTimes =
+                        Array.isArray(
+                            checkResult.bookedTimes
+                        )
+                            ? checkResult.bookedTimes
+                            : [];
+
+
+
+                    const alreadyBooked =
+                        bookedTimes.some(
+                            function (booked) {
+
+                                return normalizeTime(
+                                    booked
+                                ) ===
+                                normalizeTime(
+                                    time
+                                );
+
+                            }
+                        );
+
+
+
+                    if (
+                        alreadyBooked
+                    ) {
+
+
+                        qmyyLanguage.alert(
+                            "Sorry, this slot has just been booked. Please choose another time."
+                        );
+
+
+                        await loadAvailability();
+
+
+                        continueButton.disabled =
+                            false;
+
+
+                        continueButton.textContent =
+                            "CONTINUE TO PAYMENT";
+
+
+                        return;
+
+                    }
+
+
+
+                    /* =================================
+                       CUSTOMER DATA
+                    ================================= */
+
+                    const bookingData = {
+
+
+                        full_name:
+
+                            document
+                                .getElementById(
+                                    "fullName"
+                                )
+                                .value
+                                .trim(),
+
+
+                        phone:
+
+                            document
+                                .getElementById(
+                                    "phone"
+                                )
+                                .value
+                                .trim(),
+
+
+                        email:
+
+                            document
+                                .getElementById(
+                                    "email"
+                                )
+                                .value
+                                .trim(),
+
+
+                        service:
+
+                            serviceSelect.value,
+
+
+                        barber:
+
+                            barber,
+
+
+                        booking_date:
+
+                            date,
+
+
+                        booking_time:
+
+                            time,
+
+
+                        amount:
+
+                            amount
+
+                    };
+
+
+
+                    /* =================================
+                       CREATE BOOKING
+                    ================================= */
+
+                    continueButton.textContent =
+                        "PROCESSING...";
+
+
+
+                    const response =
+                        await fetch(
+                            "/api/bookings",
+                            {
+
+                                method:
+                                    "POST",
+
+
+                                headers: {
+
+                                    "Content-Type":
+                                        "application/json"
+
+                                },
+
+
+                                body:
+
+                                    JSON.stringify(
+                                        bookingData
+                                    )
+
+                            }
+                        );
+
+
+
+                    const result =
+                        await response.json();
+
+
+
+                    if (
+                        !response.ok
+                    ) {
+
+
+                        throw new Error(
+
+                            result.message ||
+                            "Booking failed."
+
+                        );
+
+                    }
+
+
+
+                    /* =================================
+                       SAVE BOOKING
+                    ================================= */
+
+                    localStorage.setItem(
+
+                        "qmyyBooking",
+
+                        JSON.stringify(
+                            result.booking
+                        )
+
+                    );
+
+
+
+                    /* =================================
+                       GO TO PAYMENT
+                    ================================= */
+
+                    window.location.href =
+
+                        `/payment.html?bookingId=${
+                            encodeURIComponent(
+                                result.booking.booking_id
+                            )
+                        }`;
+
+
+                }
+
+
+                catch (
+                    error
+                ) {
+
+
+                    console.error(
+                        error
+                    );
+
+
+                    qmyyLanguage.alert(
+
+                        error.message ||
+                        "Something went wrong. Please try again."
+
+                    );
+
+
+                    continueButton.disabled =
+                        false;
+
+
+                    continueButton.textContent =
+                        "CONTINUE TO PAYMENT";
+
+
+                }
+
+
+            }
+        );
+
+
+
+        /* =========================================
+           INITIAL STATE
+        ========================================= */
+
+        resetTimeSlots();
+
+
+    </script>
+
+
+</body>
+
+</html>

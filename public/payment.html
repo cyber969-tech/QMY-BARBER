@@ -1,0 +1,1454 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Payment | QMYY BARBER</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        /* ==========================================
+           PAYMENT PAGE PREMIUM OVERRIDE
+        ========================================== */
+
+        .payment-page {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 70px 20px 100px;
+        }
+
+        .payment-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .payment-header span {
+            display: block;
+            color: #d4af37;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            margin-bottom: 12px;
+        }
+
+        .payment-header h1 {
+            margin: 0;
+            font-size: 48px;
+            letter-spacing: 3px;
+        }
+
+        .payment-header p {
+            margin-top: 15px;
+            color: #999;
+        }
+
+        .payment-card,
+        .qr-section,
+        .receipt-section {
+            background: #111;
+            border: 1px solid rgba(212,175,55,0.22);
+            border-radius: 18px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+        }
+
+        .payment-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 25px;
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+        }
+
+        .payment-card-header span {
+            color: #d4af37;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .payment-card-header strong {
+            color: #fff;
+            font-size: 13px;
+        }
+
+        .booking-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            padding: 25px;
+        }
+
+        .booking-info div {
+            padding: 16px;
+            background: rgba(255,255,255,0.025);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 12px;
+        }
+
+        .booking-info span {
+            display: block;
+            color: #777;
+            font-size: 10px;
+            letter-spacing: 2px;
+            margin-bottom: 7px;
+        }
+
+        .booking-info strong {
+            color: #fff;
+            font-size: 15px;
+        }
+
+        .payment-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 25px;
+            background: linear-gradient(
+                90deg,
+                rgba(212,175,55,0.08),
+                rgba(212,175,55,0.02)
+            );
+            border-top: 1px solid rgba(212,175,55,0.15);
+        }
+
+        .payment-total span {
+            color: #aaa;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+        }
+
+        .payment-total strong {
+            color: #d4af37;
+            font-size: 28px;
+        }
+
+        .qr-section,
+        .receipt-section {
+            padding: 30px;
+        }
+
+        .payment-step {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #d4af37;
+            color: #111;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .payment-content {
+            text-align: center;
+        }
+
+        .payment-label {
+            color: #d4af37;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        }
+
+        .payment-content h2 {
+            margin: 10px 0;
+            font-size: 30px;
+        }
+
+        .payment-content > p {
+            color: #999;
+            max-width: 600px;
+            margin: 0 auto 25px;
+            line-height: 1.7;
+        }
+
+        /* ==========================================
+           QR
+        ========================================== */
+
+        .qr-box {
+            width: 310px;
+            max-width: 100%;
+            margin: 25px auto;
+            padding: 12px;
+            background: #fff;
+            border-radius: 18px;
+            box-shadow:
+                0 0 0 1px rgba(212,175,55,0.3),
+                0 20px 45px rgba(0,0,0,0.35);
+        }
+
+        .qr-box img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .payment-account {
+            margin: 20px auto 0;
+            padding: 18px;
+            max-width: 500px;
+            border: 1px solid rgba(212,175,55,0.2);
+            border-radius: 12px;
+            background: rgba(212,175,55,0.04);
+        }
+
+        .payment-account strong {
+            display: block;
+            color: #d4af37;
+            font-size: 17px;
+            letter-spacing: 1px;
+        }
+
+        .payment-account span {
+            display: block;
+            margin-top: 6px;
+            color: #999;
+            font-size: 12px;
+        }
+
+        /* ==========================================
+           UPLOAD
+        ========================================== */
+
+        .upload-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 170px;
+            padding: 30px;
+            border: 1px dashed rgba(212,175,55,0.4);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.25s;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .upload-box:hover {
+            border-color: #d4af37;
+            background: rgba(212,175,55,0.05);
+        }
+
+        .upload-box input {
+            display: none;
+        }
+
+        .upload-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #d4af37;
+            color: #111;
+            font-size: 28px;
+            margin-bottom: 14px;
+        }
+
+        .upload-box strong {
+            color: #fff;
+            letter-spacing: 1px;
+        }
+
+        .upload-box span {
+            color: #888;
+            margin-top: 7px;
+            font-size: 12px;
+            word-break: break-word;
+        }
+
+        .payment-submit {
+            width: 100%;
+            margin-top: 20px;
+            min-height: 52px;
+            border: none;
+            cursor: pointer;
+            font-weight: 800;
+            letter-spacing: 1px;
+        }
+
+        .payment-submit:disabled {
+            cursor: not-allowed;
+        }
+
+        .payment-notice {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-top: 25px;
+            padding: 20px;
+            border: 1px solid rgba(212,175,55,0.2);
+            border-radius: 14px;
+            background: rgba(212,175,55,0.04);
+        }
+
+        .payment-notice span {
+            font-size: 20px;
+        }
+
+        .payment-notice p {
+            margin: 0;
+            color: #999;
+            line-height: 1.6;
+            font-size: 13px;
+        }
+
+        .payment-notice strong {
+            color: #d4af37;
+        }
+
+        /* ==========================================
+           NAV LOGO
+        ========================================== */
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
+
+        .logo-image {
+            width: 46px;
+            height: 46px;
+            object-fit: contain;
+            border-radius: 50%;
+        }
+
+        /* ==========================================
+           FOOTER LOGO
+        ========================================== */
+
+        .footer-logo-image {
+            width: 55px;
+            height: 55px;
+            object-fit: contain;
+            margin-bottom: 10px;
+        }
+
+        /* ==========================================
+           MOBILE
+        ========================================== */
+
+        @media (max-width: 700px) {
+
+            .payment-page {
+                padding: 45px 15px 70px;
+            }
+
+            .payment-header h1 {
+                font-size: 36px;
+            }
+
+            .booking-info {
+                grid-template-columns: 1fr;
+                padding: 18px;
+            }
+
+            .payment-card-header {
+                padding: 18px;
+                gap: 15px;
+            }
+
+            .payment-card-header strong {
+                font-size: 11px;
+            }
+
+            .qr-section,
+            .receipt-section {
+                padding: 22px 18px;
+            }
+
+            .payment-content h2 {
+                font-size: 24px;
+            }
+
+            .payment-total {
+                padding: 20px 18px;
+            }
+
+            .payment-total strong {
+                font-size: 23px;
+            }
+
+        }
+
+    </style>
+
+    <link rel="stylesheet" href="/qmyy-premium.css?v=3">
+    <link rel="stylesheet" href="/qmyy-refinement.css?v=3">
+    <script src="/qmyy-language.js?v=3"></script>
+    <script defer src="/qmyy-premium.js?v=3"></script>
+</head>
+
+
+<body data-qmyy-page="payment">
+
+
+    <!-- ==========================================
+         NAVBAR
+    ========================================== -->
+
+    <header class="navbar">
+
+        <a href="/" class="logo">
+
+            <img
+                src="/uploads/qmyy-logo.png"
+                alt="QMYY BARBER"
+                class="logo-image"
+            >
+
+            <div class="logo-text">
+
+                <strong>QMYY</strong>
+
+                <span>BARBER</span>
+
+            </div>
+
+        </a>
+
+
+        <nav>
+
+            <a href="/">Home</a>
+
+            <a href="/#services">
+                Services
+            </a>
+
+            <a href="/#barbers">
+                Barbers
+            </a>
+
+            <a href="/#about">
+                About
+            </a>
+
+            <a href="/#contact">
+                Contact
+            </a>
+
+        </nav>
+
+
+        <a
+            href="/booking.html"
+            class="nav-button"
+        >
+            BOOK NOW
+        </a>
+
+    </header>
+
+
+
+    <!-- ==========================================
+         PAYMENT
+    ========================================== -->
+
+    <main class="payment-page">
+
+
+        <!-- HEADER -->
+
+        <div class="payment-header">
+
+            <span>
+                QMYY BARBER
+            </span>
+
+            <h1>
+                PAYMENT
+            </h1>
+
+            <p>
+                Complete your payment to submit your booking.
+            </p>
+
+        </div>
+
+
+
+        <!-- LOADING -->
+
+        <div
+            id="loadingMessage"
+            style="
+                text-align:center;
+                padding:40px;
+                color:#888;
+            "
+        >
+
+            Loading booking details...
+
+        </div>
+
+
+
+        <!-- PAYMENT CONTENT -->
+
+        <div
+            id="paymentContent"
+            style="display:none;"
+        >
+
+
+            <!-- ==================================
+                 BOOKING SUMMARY
+            ================================== -->
+
+            <section class="payment-card">
+
+
+                <div class="payment-card-header">
+
+                    <span>
+                        BOOKING SUMMARY
+                    </span>
+
+                    <strong id="bookingId">
+                        -
+                    </strong>
+
+                </div>
+
+
+                <div class="booking-info">
+
+
+                    <div>
+
+                        <span>
+                            SERVICE
+                        </span>
+
+                        <strong id="service">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            BARBER
+                        </span>
+
+                        <strong id="barber">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            DATE
+                        </span>
+
+                        <strong id="bookingDate">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                    <div>
+
+                        <span>
+                            TIME
+                        </span>
+
+                        <strong id="bookingTime">
+                            -
+                        </strong>
+
+                    </div>
+
+
+                </div>
+
+
+                <div class="payment-total">
+
+                    <span>
+                        TOTAL TO PAY
+                    </span>
+
+                    <strong id="amount">
+                        RM0.00
+                    </strong>
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ==================================
+                 QR PAYMENT
+            ================================== -->
+
+            <section class="qr-section">
+
+
+                <div class="payment-step">
+                    01
+                </div>
+
+
+                <div class="payment-content">
+
+
+                    <span class="payment-label">
+                        MAKE PAYMENT
+                    </span>
+
+
+                    <h2>
+                        SCAN QR TO PAY
+                    </h2>
+
+
+                    <p>
+                        Scan the DuitNow QR below using your
+                        banking or e-wallet application.
+                    </p>
+
+
+
+                    <!-- QR IMAGE -->
+
+                    <div class="qr-box">
+
+                        <img
+                            src="/uploads/payment-qr.png"
+                            alt="DuitNow QR Payment"
+                        >
+
+                    </div>
+
+
+
+                    <!-- PAYMENT ACCOUNT -->
+
+                    <div class="payment-account">
+
+                        <strong>
+                            kimi cheese leleh
+                        </strong>
+
+                        <span>
+                            DuitNow QR • Malaysia National QR
+                        </span>
+
+                    </div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ==================================
+                 UPLOAD RECEIPT
+            ================================== -->
+
+            <section class="receipt-section">
+
+
+                <div class="payment-step">
+                    02
+                </div>
+
+
+                <div class="payment-content">
+
+
+                    <span class="payment-label">
+                        PAYMENT RECEIPT
+                    </span>
+
+
+                    <h2>
+                        UPLOAD YOUR RECEIPT
+                    </h2>
+
+
+                    <p>
+                        After making your payment, upload
+                        your payment receipt below.
+                    </p>
+
+
+
+                    <label class="upload-box">
+
+
+                        <input
+                            type="file"
+                            id="receiptFile"
+                            accept="
+                                image/jpeg,
+                                image/png,
+                                image/webp,
+                                application/pdf
+                            "
+                        >
+
+
+                        <div class="upload-icon">
+                            +
+                        </div>
+
+
+                        <strong>
+                            CHOOSE RECEIPT
+                        </strong>
+
+
+                        <span id="fileName">
+                            JPG, PNG, WEBP or PDF
+                        </span>
+
+
+                    </label>
+
+
+
+                    <button
+                        type="button"
+                        class="gold-button payment-submit"
+                        id="submitPayment"
+                    >
+                        SUBMIT PAYMENT
+                    </button>
+
+
+
+                    <!-- UPLOAD STATUS -->
+
+                    <div
+                        id="uploadStatus"
+                        style="
+                            margin-top:20px;
+                            text-align:center;
+                            color:#888;
+                            line-height:1.6;
+                        "
+                    ></div>
+
+
+                </div>
+
+
+            </section>
+
+
+
+            <!-- ==================================
+                 NOTICE
+            ================================== -->
+
+            <div class="payment-notice">
+
+                <span>
+                    🛡
+                </span>
+
+                <p>
+
+                    Your booking will remain
+
+                    <strong>
+                        PENDING APPROVAL
+                    </strong>
+
+                    until our admin verifies your payment.
+
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+    </main>
+
+
+
+    <!-- ==========================================
+         FOOTER
+    ========================================== -->
+
+    <footer>
+
+
+        <div>
+
+            <img
+                src="/uploads/qmyy-logo.png"
+                alt="QMYY BARBER"
+                class="footer-logo-image"
+            >
+
+        </div>
+
+
+        <div>
+
+            <strong>
+                QMYY BARBER
+            </strong>
+
+            <p>
+                Sharp Look. Fresh Confidence.
+            </p>
+
+        </div>
+
+
+        <div class="footer-contact">
+
+            <p>
+                ✉ adamhakimi.timescollege@gmail.com
+            </p>
+
+        </div>
+
+
+    </footer>
+
+
+
+    <!-- ==========================================
+         PAYMENT JAVASCRIPT
+         BACKEND FLOW KEKAL
+    ========================================== -->
+
+    <script>
+
+
+        // ==========================================
+        // GET BOOKING ID FROM URL
+        // ==========================================
+
+        const params =
+            new URLSearchParams(
+                window.location.search
+            );
+
+
+        const bookingId =
+            params.get("bookingId");
+
+
+        const loadingMessage =
+            document.getElementById(
+                "loadingMessage"
+            );
+
+
+        const paymentContent =
+            document.getElementById(
+                "paymentContent"
+            );
+
+
+        const receiptFile =
+            document.getElementById(
+                "receiptFile"
+            );
+
+
+        const fileName =
+            document.getElementById(
+                "fileName"
+            );
+
+
+        const submitPayment =
+            document.getElementById(
+                "submitPayment"
+            );
+
+
+        const uploadStatus =
+            document.getElementById(
+                "uploadStatus"
+            );
+
+
+
+        // ==========================================
+        // FORMAT DATE
+        // ==========================================
+
+        function formatDate(dateString) {
+
+            if (!dateString) {
+
+                return "-";
+
+            }
+
+
+            const date =
+                new Date(
+                    dateString + "T00:00:00"
+                );
+
+
+            return date.toLocaleDateString(
+                qmyyLanguage.locale,
+                {
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                }
+            );
+
+        }
+
+
+
+        // ==========================================
+        // LOAD BOOKING
+        // ==========================================
+
+        async function loadBooking() {
+
+
+            if (!bookingId) {
+
+                loadingMessage.innerHTML = `
+
+                    <div style="
+                        color:#aaa;
+                        line-height:1.8;
+                    ">
+
+                        <strong>
+                            Booking ID tidak dijumpai.
+                        </strong>
+
+                        <br><br>
+
+                        <a
+                            href="/booking.html"
+                            style="color:#d4af37;"
+                        >
+                            BOOK AGAIN
+                        </a>
+
+                    </div>
+
+                `;
+
+                return;
+
+            }
+
+
+            try {
+
+
+                const response =
+                    await fetch(
+                        `/api/bookings/${encodeURIComponent(
+                            bookingId
+                        )}`
+                    );
+
+
+                const result =
+                    await response.json();
+
+
+                if (
+                    !response.ok ||
+                    !result.success
+                ) {
+
+                    throw new Error(
+                        result.message ||
+                        "Booking tidak dijumpai."
+                    );
+
+                }
+
+
+                const booking =
+                    result.booking;
+
+
+
+                // ==================================
+                // DISPLAY BOOKING DATA
+                // ==================================
+
+                document.getElementById(
+                    "bookingId"
+                ).textContent =
+                    booking.booking_id;
+
+
+                document.getElementById(
+                    "service"
+                ).textContent =
+                    booking.service;
+
+
+                document.getElementById(
+                    "barber"
+                ).textContent =
+                    booking.barber;
+
+
+                document.getElementById(
+                    "bookingDate"
+                ).textContent =
+                    formatDate(
+                        booking.booking_date
+                    );
+
+
+                document.getElementById(
+                    "bookingTime"
+                ).textContent =
+                    booking.booking_time;
+
+
+                document.getElementById(
+                    "amount"
+                ).textContent =
+                    `RM${Number(
+                        booking.amount
+                    ).toFixed(2)}`;
+
+
+
+                // ==================================
+                // SHOW PAGE
+                // ==================================
+
+                loadingMessage.style.display =
+                    "none";
+
+
+                paymentContent.style.display =
+                    "block";
+
+
+
+                // ==================================
+                // SAVE LATEST BOOKING
+                // ==================================
+
+                localStorage.setItem(
+                    "qmyyBooking",
+                    JSON.stringify(
+                        booking
+                    )
+                );
+
+
+            } catch (error) {
+
+
+                console.error(
+                    "LOAD BOOKING ERROR:",
+                    error
+                );
+
+
+                loadingMessage.innerHTML = `
+
+                    <div style="
+                        color:#aaa;
+                        line-height:1.8;
+                    ">
+
+                        <strong>
+                            Booking tidak dapat dimuatkan.
+                        </strong>
+
+                        <br>
+
+                        ${error.message}
+
+                        <br><br>
+
+                        <a
+                            href="/booking.html"
+                            style="color:#d4af37;"
+                        >
+                            BOOK AGAIN
+                        </a>
+
+                    </div>
+
+                `;
+
+            }
+
+        }
+
+
+
+        // ==========================================
+        // FILE NAME PREVIEW
+        // ==========================================
+
+        receiptFile.addEventListener(
+            "change",
+            function () {
+
+
+                if (
+                    this.files &&
+                    this.files.length > 0
+                ) {
+
+
+                    const file =
+                        this.files[0];
+
+
+                    fileName.textContent =
+                        file.name;
+
+
+                    uploadStatus.textContent =
+                        "";
+
+
+                } else {
+
+
+                    fileName.textContent =
+                        "JPG, PNG, WEBP or PDF";
+
+                }
+
+            }
+        );
+
+
+
+        // ==========================================
+        // SUBMIT PAYMENT
+        // ==========================================
+
+        submitPayment.addEventListener(
+            "click",
+            async function () {
+
+
+                const file =
+                    receiptFile.files[0];
+
+
+
+                // ==============================
+                // CHECK FILE
+                // ==============================
+
+                if (!file) {
+
+                    uploadStatus.style.color =
+                        "#d4af37";
+
+                    uploadStatus.textContent =
+                        "Sila pilih resit pembayaran dahulu.";
+
+                    return;
+
+                }
+
+
+
+                // ==============================
+                // CHECK SIZE
+                // ==============================
+
+                const maxSize =
+                    5 * 1024 * 1024;
+
+
+                if (
+                    file.size > maxSize
+                ) {
+
+                    uploadStatus.style.color =
+                        "#ff7777";
+
+                    uploadStatus.textContent =
+                        "Saiz resit terlalu besar. Maksimum 5MB.";
+
+                    return;
+
+                }
+
+
+
+                // ==============================
+                // CHECK FILE TYPE
+                // ==============================
+
+                const allowedTypes = [
+
+                    "image/jpeg",
+                    "image/png",
+                    "image/webp",
+                    "application/pdf"
+
+                ];
+
+
+                if (
+                    !allowedTypes.includes(
+                        file.type
+                    )
+                ) {
+
+                    uploadStatus.style.color =
+                        "#ff7777";
+
+                    uploadStatus.textContent =
+                        "Format tidak disokong. Sila gunakan JPG, PNG, WEBP atau PDF.";
+
+                    return;
+
+                }
+
+
+
+                // ==============================
+                // CHECK BOOKING ID
+                // ==============================
+
+                if (!bookingId) {
+
+                    uploadStatus.style.color =
+                        "#ff7777";
+
+                    uploadStatus.textContent =
+                        "Booking ID tidak dijumpai.";
+
+                    return;
+
+                }
+
+
+
+                // ==============================
+                // DISABLE BUTTON
+                // ==============================
+
+                submitPayment.disabled =
+                    true;
+
+
+                submitPayment.style.opacity =
+                    "0.6";
+
+
+                submitPayment.textContent =
+                    "UPLOADING...";
+
+
+                uploadStatus.style.color =
+                    "#aaa";
+
+
+                uploadStatus.textContent =
+                    "Resit sedang dimuat naik...";
+
+
+
+                try {
+
+
+                    // ==============================
+                    // FORM DATA
+                    // ==============================
+
+                    const formData =
+                        new FormData();
+
+
+                    formData.append(
+                        "receipt",
+                        file
+                    );
+
+
+
+                    // ==============================
+                    // SEND TO SERVER
+                    // ==============================
+
+                    const response =
+                        await fetch(
+                            `/api/bookings/${encodeURIComponent(
+                                bookingId
+                            )}/receipt`,
+                            {
+                                method: "POST",
+                                body: formData
+                            }
+                        );
+
+
+                    const result =
+                        await response.json();
+
+
+
+                    // ==============================
+                    // ERROR FROM SERVER
+                    // ==============================
+
+                    if (
+                        !response.ok ||
+                        !result.success
+                    ) {
+
+                        throw new Error(
+                            result.message ||
+                            "Gagal memuat naik resit."
+                        );
+
+                    }
+
+
+
+                    // ==============================
+                    // SAVE UPDATED BOOKING
+                    // ==============================
+
+                    if (
+                        result.booking
+                    ) {
+
+                        localStorage.setItem(
+                            "qmyyBooking",
+                            JSON.stringify(
+                                result.booking
+                            )
+                        );
+
+                    }
+
+
+
+                    // ==============================
+                    // SUCCESS
+                    // ==============================
+
+                    uploadStatus.style.color =
+                        "#d4af37";
+
+
+                    uploadStatus.textContent =
+                        "Resit berjaya dihantar. Sila tunggu semakan admin...";
+
+
+                    submitPayment.textContent =
+                        "SUBMITTED";
+
+
+
+                    // ==============================
+                    // GO TO REVIEW PAGE
+                    // ==============================
+
+                    setTimeout(
+                        function () {
+
+                            window.location.href =
+                                `/payment-review.html?bookingId=${encodeURIComponent(
+                                    bookingId
+                                )}`;
+
+                        },
+                        700
+                    );
+
+
+                } catch (error) {
+
+
+                    console.error(
+                        "UPLOAD RECEIPT ERROR:",
+                        error
+                    );
+
+
+                    uploadStatus.style.color =
+                        "#ff7777";
+
+
+                    uploadStatus.textContent =
+                        error.message ||
+                        "Gagal memuat naik resit.";
+
+
+                    submitPayment.disabled =
+                        false;
+
+
+                    submitPayment.style.opacity =
+                        "1";
+
+
+                    submitPayment.textContent =
+                        "SUBMIT PAYMENT";
+
+                }
+
+            }
+        );
+
+
+
+        // ==========================================
+        // START
+        // ==========================================
+
+        loadBooking();
+
+
+    </script>
+
+
+</body>
+
+</html>
