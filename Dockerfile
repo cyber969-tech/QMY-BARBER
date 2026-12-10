@@ -10,7 +10,7 @@ ENV PORT=3000
 ENV QMYY_DATA_DIR=/data
 RUN mkdir /data && chown node:node /data
 COPY --from=dependencies /app/node_modules ./node_modules
-COPY package.json *.js ./
+COPY package.json *.js supabase-root-ca.crt ./
 COPY public/ ./public/
 COPY uploads/ ./uploads/
 USER node

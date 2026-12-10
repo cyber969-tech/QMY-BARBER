@@ -1,11 +1,17 @@
 "use strict";
 
 const { AsyncLocalStorage } = require("node:async_hooks");
+const path = require("node:path");
 const { Pool, types } = require("pg");
 
 module.exports = function connectPostgres(connectionString) {
+    const url = new URL(connectionString);
+    if (url.hostname.endsWith(".pooler.supabase.com") || /^db\.[a-z0-9]+\.supabase\.co$/.test(url.hostname)) {
+        url.searchParams.set("sslmode", "verify-full");
+        url.searchParams.set("sslrootcert", path.join(__dirname, "supabase-root-ca.crt"));
+    }
     const pool = new Pool({
-        connectionString, max: 4, connectionTimeoutMillis: 10000,
+        connectionString: url.toString(), max: 4, connectionTimeoutMillis: 10000,
         onConnect: client => client.query("SET search_path TO qmyy"),
     });
     pool.on("error", error => console.error("PostgreSQL connection error:", error.code || error.name));

@@ -2,6 +2,7 @@
 !*.js
 !package.json
 !package-lock.json
+!supabase-root-ca.crt
 !public/
 !public/**
 !uploads/
