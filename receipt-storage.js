@@ -31,7 +31,7 @@ module.exports = function createReceiptStorage(uploadsDir, cloud) {
             method, body,
             headers: {
                 apikey: key,
-                Authorization: `Bearer ${key}`,
+                ...(!key.startsWith("sb_secret_") ? { Authorization: `Bearer ${key}` } : {}),
                 ...(contentType ? { "Content-Type": contentType } : {}),
             },
             signal: AbortSignal.timeout(20000),
@@ -39,6 +39,17 @@ module.exports = function createReceiptStorage(uploadsDir, cloud) {
     }
 
     const objectPath = name => [bucket, ...name.split("/")].map(encodeURIComponent).join("/");
+
+    async function readFailure(response) {
+        const detail = await response.json().catch(() => ({}));
+        if (response.status === 404 || (response.status === 400 && (
+            String(detail?.statusCode) === "404" ||
+            ["NoSuchKey", "not_found"].includes(detail?.code || detail?.error)
+        ))) return null;
+        const code = detail?.code || detail?.error;
+        const label = typeof code === "string" && /^[a-z0-9_]{1,48}$/i.test(code) ? ` ${code}` : "";
+        throw new Error(`Storage read failed (HTTP ${response.status}${label}).`);
+    }
 
     async function put(name, bytes, contentType) {
         const response = await request(objectPath(name), "POST", bytes, contentType);
@@ -48,8 +59,7 @@ module.exports = function createReceiptStorage(uploadsDir, cloud) {
     return {
         async load(filename, includeBytes, limit) {
             const response = await request("authenticated/" + objectPath(filename), includeBytes ? "GET" : "HEAD");
-            if (response.status === 404) return null;
-            if (!response.ok) throw new Error(`Storage read failed (HTTP ${response.status}).`);
+            if (!response.ok) return readFailure(response);
             if (Number(response.headers.get("content-length")) > limit) {
                 await response.body?.cancel();
                 return null;
