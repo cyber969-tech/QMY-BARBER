@@ -1,7 +1,6 @@
 "use strict";
 
 const { createHash, randomBytes } = require("node:crypto");
-const fs = require("node:fs/promises");
 const path = require("node:path");
 const { PDFDocument, StandardFonts, rgb } = require("pdf-lib");
 const QRCode = require("qrcode");
@@ -44,16 +43,15 @@ const serviceMalay = {
     "Haircut + Styling": "Potong rambut + gaya",
 };
 const hashAccess = token => createHash("sha256").update(token).digest("hex");
-const receiptPath = id => `/api/bookings/${encodeURIComponent(id)}/receipt-download`;
 
-module.exports = function registerBookingReceipts(app, { db, uploadsDir, requireAdmin, checkedInAt }) {
-    db.exec(`
+module.exports = async function registerBookingReceipts(app, { db, receiptStorage, requireAdmin, checkedInAt }) {
+    await db.prepare(`
         CREATE TABLE IF NOT EXISTS booking_receipt_access (
             booking_id TEXT PRIMARY KEY REFERENCES bookings(booking_id) ON DELETE CASCADE,
             access_hash TEXT NOT NULL,
             scan_token TEXT NOT NULL UNIQUE
         )
-    `);
+    `).run();
 
     const insertAccess = db.prepare(`
         INSERT INTO booking_receipt_access (booking_id, access_hash, scan_token)
@@ -68,24 +66,24 @@ module.exports = function registerBookingReceipts(app, { db, uploadsDir, require
         WHERE scan_token = ?
     `);
 
-    function createAccess(id) {
+    async function createAccess(id) {
         const token = randomBytes(32).toString("hex");
-        insertAccess.run(id, hashAccess(token), randomBytes(16).toString("hex"));
+        await insertAccess.run(id, hashAccess(token), randomBytes(16).toString("hex"));
         return token;
     }
 
     function setAccessCookie(req, res, id, token) {
         res.cookie(COOKIE, token, {
             httpOnly: true, sameSite: "lax", secure: req.secure,
-            maxAge: COOKIE_LIFETIME, path: receiptPath(id),
+            maxAge: COOKIE_LIFETIME, path: `/api/bookings/${encodeURIComponent(id)}/`,
         });
     }
 
-    function authorized(req, id) {
+    async function authorized(req, id) {
         if (req.session?.isAdmin === true) return true;
         const cookie = (req.get("Cookie") || "").split(/;\s*/).find(value => value.startsWith(`${COOKIE}=`));
         const token = cookie?.slice(COOKIE.length + 1);
-        return Boolean(token && ACCESS.test(token) && findAccess.get(id)?.access_hash === hashAccess(token));
+        return Boolean(token && ACCESS.test(token) && (await findAccess.get(id))?.access_hash === hashAccess(token));
     }
 
     async function loadReceiptFile(booking, includeBytes) {
@@ -93,15 +91,7 @@ module.exports = function registerBookingReceipts(app, { db, uploadsDir, require
         if (!stored.startsWith("/uploads/")) return null;
         const filename = stored.slice("/uploads/".length);
         if (!filename || filename !== path.basename(filename) || !/^[\w.-]+$/.test(filename)) return null;
-        try {
-            const absolute = path.join(uploadsDir, filename);
-            const stat = await fs.lstat(absolute);
-            if (!stat.isFile() || stat.size > RECEIPT_MAX_BYTES) return null;
-            return { filename, ...(includeBytes ? { bytes: await fs.readFile(absolute) } : {}) };
-        } catch (error) {
-            if (error.code === "ENOENT") return null;
-            throw error;
-        }
+        return receiptStorage.load(filename, includeBytes, RECEIPT_MAX_BYTES);
     }
 
     const scannerFile = require.resolve("jsqr");
@@ -113,8 +103,8 @@ module.exports = function registerBookingReceipts(app, { db, uploadsDir, require
     app.get("/api/bookings/:bookingId/receipt-download", async (req, res) => {
         res.set("Cache-Control", "private, no-store");
         const { bookingId } = req.params;
-        if (!BOOKING_ID.test(bookingId) || !authorized(req, bookingId)) return res.sendStatus(404);
-        const booking = findBooking.get(bookingId);
+        if (!BOOKING_ID.test(bookingId) || !await authorized(req, bookingId)) return res.sendStatus(404);
+        const booking = await findBooking.get(bookingId);
         if (!booking) return res.sendStatus(404);
 
         const { format, lang } = req.query;
@@ -129,8 +119,8 @@ module.exports = function registerBookingReceipts(app, { db, uploadsDir, require
         const canShowQr = !booking.archived && ["PENDING", "APPROVED"].includes(booking.status);
         let scan = null;
         if (canShowQr) {
-            if (!findAccess.get(bookingId)) createAccess(bookingId);
-            scan = `QMYY1:${findAccess.get(bookingId).scan_token}`;
+            if (!await findAccess.get(bookingId)) await createAccess(bookingId);
+            scan = `QMYY1:${(await findAccess.get(bookingId)).scan_token}`;
         }
         if (format === "qr") {
             if (!scan) return res.sendStatus(404);
@@ -167,16 +157,16 @@ module.exports = function registerBookingReceipts(app, { db, uploadsDir, require
         return res.attachment(`QMYY-${bookingId}.zip`).type("application/zip").send(Buffer.from(zip));
     });
 
-    app.post("/api/bookings/qr-status", (req, res) => {
+    app.post("/api/bookings/qr-status", async (req, res) => {
         res.set("Cache-Control", "private, no-store");
         const { qr } = req.body ?? {};
         const booking = typeof qr === "string" && QR.test(qr)
-            ? findByScan.get(qr.slice("QMYY1:".length))
+            ? await findByScan.get(qr.slice("QMYY1:".length))
             : null;
         if (!booking) return res.sendStatus(404);
         return res.json({
             id: booking.booking_id, status: booking.status,
-            arrived: Boolean(checkedInAt(booking.booking_id)),
+            arrived: Boolean(await checkedInAt(booking.booking_id)),
         });
     });
 
@@ -184,9 +174,9 @@ module.exports = function registerBookingReceipts(app, { db, uploadsDir, require
         res.set("Cache-Control", "private, no-store");
         const { bookingId, qr } = req.body ?? {};
         const booking = typeof qr === "string" && QR.test(qr)
-            ? findByScan.get(qr.slice("QMYY1:".length))
+            ? await findByScan.get(qr.slice("QMYY1:".length))
             : typeof bookingId === "string" && BOOKING_ID.test(bookingId)
-                ? findBooking.get(bookingId)
+                ? await findBooking.get(bookingId)
                 : null;
         if (!booking) return res.status(404).json({ found: false });
         const proof = await loadReceiptFile(booking, false);
@@ -195,11 +185,11 @@ module.exports = function registerBookingReceipts(app, { db, uploadsDir, require
             service: booking.service, barber: booking.barber, date: booking.booking_date,
             time: booking.booking_time, status: booking.status, archived: Boolean(booking.archived),
             receiptPath: proof ? `/uploads/${proof.filename}` : null,
-            checkedInAt: checkedInAt(booking.booking_id),
+            checkedInAt: await checkedInAt(booking.booking_id),
         });
     });
 
-    return { createAccess, setAccessCookie, hasProof: async booking => Boolean(await loadReceiptFile(booking, false)) };
+    return { authorized, createAccess, setAccessCookie, hasProof: async booking => Boolean(await loadReceiptFile(booking, false)) };
 };
 
 async function createReceiptPdf(booking, scan, language) {

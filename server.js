@@ -19,6 +19,9 @@ const {
 
 const db = require("./database");
 
+async function start() {
+await db.ready;
+
 const app = express();
 
 const PORT = process.env.PORT || 3000;
@@ -641,7 +644,7 @@ if (
 
 
                 const booking =
-                    db.prepare(`
+                    await db.prepare(`
 
                         SELECT *
                         FROM bookings
@@ -700,7 +703,7 @@ if (
                     }
 
 
-                    db.prepare(`
+                    await db.prepare(`
 
                         UPDATE bookings
 
@@ -976,7 +979,7 @@ if (
 
 
                 const booking =
-                    db.prepare(`
+                    await db.prepare(`
 
                         SELECT *
                         FROM bookings
@@ -1032,7 +1035,7 @@ if (
                 // UPDATE DATABASE
                 // =====================================
 
-                db.prepare(`
+                await db.prepare(`
 
                     UPDATE bookings
 
@@ -1187,47 +1190,6 @@ if (!ADMIN_EMAIL || !ADMIN_PASSWORD || !SESSION_SECRET) {
 
 
 // =====================================================
-// DATABASE MIGRATION
-// =====================================================
-
-try {
-
-    db.prepare(`
-        ALTER TABLE bookings
-        ADD COLUMN archived INTEGER DEFAULT 0
-    `).run();
-
-    console.log(
-        "Database: archived column added."
-    );
-
-} catch (
-    error
-) {
-
-    const message =
-        String(
-            error.message || ""
-        ).toLowerCase();
-
-
-    if (
-        !message.includes(
-            "duplicate column"
-        )
-    ) {
-
-        console.log(
-            "Database migration:",
-            error.message
-        );
-
-    }
-
-}
-
-
-// =====================================================
 // UPLOAD FOLDER
 // =====================================================
 
@@ -1237,6 +1199,8 @@ const uploadsDir =
         dataDir,
         "uploads"
     );
+const uploadStagingDir = db.isPostgres ? path.join(dataDir, "upload-staging") : uploadsDir;
+if (db.isPostgres) fs.mkdirSync(uploadStagingDir, { recursive: true });
 
 
 if (
@@ -1272,7 +1236,7 @@ const storage =
 
                 cb(
                     null,
-                    uploadsDir
+                    uploadStagingDir
                 );
 
             },
@@ -1319,7 +1283,7 @@ const upload =
         limits: {
 
             fileSize:
-                10 *
+                (db.isPostgres ? 5 : 10) *
                 1024 *
                 1024
 
@@ -1469,11 +1433,12 @@ function requireAdmin(
 
 
 const requireAdminPin = require("./admin-pin")(path.join(dataDir, ".env.admin-pin.json"));
-const adminSales = require("./admin-sales")(app, { db, requireAdmin, requireAdminPin });
+const receiptStorage = require("./receipt-storage")(uploadsDir, db.isPostgres);
+const adminSales = await require("./admin-sales")(app, { db, requireAdmin, requireAdminPin });
 require("./admin-email-campaigns")(app, requireAdmin, transporter, requireAdminPin);
-const receiptTools = require("./booking-receipts")(app, { db, uploadsDir, requireAdmin, checkedInAt: adminSales.checkedInAt });
+const receiptTools = await require("./booking-receipts")(app, { db, receiptStorage, requireAdmin, checkedInAt: adminSales.checkedInAt });
 require("./admin-data-reset")(app, {
-    db, uploadsDir, requireAdmin, requireAdminPin,
+    db, uploadsDir, receiptStorage, requireAdmin, requireAdminPin,
     backupsDir: path.join(dataDir, "data-reset-backups"),
 });
 
@@ -1759,6 +1724,22 @@ app.use(
 // UPLOADS
 // =====================================================
 
+if (db.isPostgres) {
+    app.get("/uploads/payment-qr.png", async (_req, res) => {
+        const qr = await receiptStorage.load("payment-qr.png", true, 1024 * 1024);
+        if (!qr) return res.sendStatus(404);
+        return res.type("png").send(qr.bytes);
+    });
+    app.get(/^\/uploads\/(QB-[\w.-]+)$/i, requireAdmin, async (req, res) => {
+        const proof = await receiptStorage.load(req.params[0], true, 5 * 1024 * 1024);
+        if (!proof) return res.sendStatus(404);
+        res.set("Cache-Control", "private, no-store");
+        res.set("X-Content-Type-Options", "nosniff");
+        const extension = path.extname(proof.filename).toLowerCase();
+        return res.type([".png", ".jpeg", ".jpg", ".webp", ".pdf"].includes(extension) ? extension : "application/octet-stream").send(proof.bytes);
+    });
+}
+
 app.use(
     "/uploads",
     express.static(uploadsDir),
@@ -1772,7 +1753,7 @@ app.use(
 
 app.get(
     "/api/test",
-    (
+    async (
         req,
         res
     ) => {
@@ -1780,7 +1761,7 @@ app.get(
         try {
 
             const result =
-                db.prepare(`
+                await db.prepare(`
 
                     SELECT COUNT(*) AS total
                     FROM bookings
@@ -1943,7 +1924,7 @@ app.get(
 app.get(
     "/api/bookings",
     requireAdmin,
-    (
+    async (
         req,
         res
     ) => {
@@ -1951,7 +1932,7 @@ app.get(
         try {
 
             const bookings =
-                db.prepare(`
+                await db.prepare(`
 
                     SELECT bookings.*, booking_sales.checked_in_at
                     FROM bookings LEFT JOIN booking_sales USING (booking_id)
@@ -2007,7 +1988,7 @@ app.get(
 
 app.post(
     "/api/bookings",
-    (
+    async (
         req,
         res
     ) => {
@@ -2090,7 +2071,7 @@ app.post(
             let bookingId;
             for (let attempt = 0; attempt < 25; attempt++) {
                 const candidate = `QB-${datePart}-${randomInt(1000, 10000)}`;
-                if (!bookingIdInUse.get(candidate, candidate)) {
+                if (!await bookingIdInUse.get(candidate, candidate)) {
                     bookingId = candidate;
                     break;
                 }
@@ -2102,7 +2083,7 @@ app.post(
 // =====================================================
 
 const existingBooking =
-    db.prepare(`
+    await db.prepare(`
 
         SELECT booking_id
 
@@ -2192,8 +2173,8 @@ if (
                 `);
 
 
-            const createBooking = db.transaction(() => {
-                statement.run({
+            const createBooking = db.transaction(async () => {
+                await statement.run({
 
                     booking_id:
                         bookingId,
@@ -2229,7 +2210,7 @@ if (
 
                 return receiptTools.createAccess(bookingId);
             });
-            receiptTools.setAccessCookie(req, res, bookingId, createBooking());
+            receiptTools.setAccessCookie(req, res, bookingId, await createBooking());
 
             return res.status(
                 201
@@ -2316,7 +2297,7 @@ if (
 
 app.get(
     "/api/bookings/availability",
-    (
+    async (
         req,
         res
     ) => {
@@ -2350,7 +2331,7 @@ app.get(
 
 
             const bookings =
-                db.prepare(`
+                await db.prepare(`
 
                     SELECT
                         booking_time
@@ -2437,7 +2418,7 @@ app.get(
 
 app.get(
     "/api/bookings/:bookingId",
-    (
+    async (
         req,
         res
     ) => {
@@ -2445,7 +2426,7 @@ app.get(
         try {
 
             const booking =
-                db.prepare(`
+                await db.prepare(`
 
                     SELECT *
                     FROM bookings
@@ -2519,6 +2500,10 @@ app.get(
 
 app.post(
     "/api/bookings/:bookingId/receipt",
+    async (req, res, next) => {
+        if (db.isPostgres && !await receiptTools.authorized(req, req.params.bookingId)) return res.sendStatus(404);
+        next();
+    },
     upload.single(
         "receipt"
     ),
@@ -2527,6 +2512,8 @@ app.post(
         res
     ) => {
 
+        let uploadedFile;
+        let saved = false;
         try {
 
             const bookingId =
@@ -2534,7 +2521,7 @@ app.post(
 
 
             const booking =
-                db.prepare(`
+                await db.prepare(`
 
                     SELECT *
                     FROM bookings
@@ -2598,7 +2585,12 @@ app.post(
                 `/uploads/${req.file.filename}`;
 
 
-            db.prepare(`
+            if (db.isPostgres) {
+                await receiptStorage.put(req.file.filename, await fs.promises.readFile(req.file.path), req.file.mimetype);
+                uploadedFile = req.file.filename;
+            }
+
+            const change = await db.prepare(`
 
                 UPDATE bookings
 
@@ -2627,6 +2619,9 @@ app.post(
             );
 
 
+            if (!change.changes) throw new Error("Booking no longer exists.");
+            saved = true;
+
             // =========================================
             // TELEGRAM
             // =========================================
@@ -2634,7 +2629,7 @@ app.post(
             try {
 
                 const updatedBooking =
-                    db.prepare(`
+                    await db.prepare(`
 
                         SELECT *
                         FROM bookings
@@ -2747,6 +2742,13 @@ app.post(
 
             });
 
+        } finally {
+            if (uploadedFile && !saved) {
+                await receiptStorage.remove(uploadedFile).catch(error => console.error(error.message));
+            }
+            if (db.isPostgres && req.file) {
+                await fs.promises.rm(req.file.path, { force: true }).catch(error => console.error(error.code));
+            }
         }
 
     }
@@ -2806,7 +2808,7 @@ app.patch(
 
 
             const booking =
-                db.prepare(`
+                await db.prepare(`
 
                     SELECT *
                     FROM bookings
@@ -2849,7 +2851,7 @@ app.patch(
                 });
             }
 
-            const change = db.prepare(`
+            const change = await db.prepare(`
 
                 UPDATE bookings
 
@@ -3016,7 +3018,7 @@ app.patch(
     "/api/bookings/:bookingId/archive",
     requireAdmin,
     requireAdminPin,
-    (
+    async (
         req,
         res
     ) => {
@@ -3028,7 +3030,7 @@ app.patch(
 
 
             const booking =
-                db.prepare(`
+                await db.prepare(`
 
                     SELECT *
                     FROM bookings
@@ -3078,7 +3080,7 @@ app.patch(
             }
 
 
-            db.prepare(`
+            await db.prepare(`
 
                 UPDATE bookings
 
@@ -3150,7 +3152,7 @@ app.patch(
     "/api/bookings/:bookingId/unarchive",
     requireAdmin,
     requireAdminPin,
-    (
+    async (
         req,
         res
     ) => {
@@ -3162,7 +3164,7 @@ app.patch(
 
 
             const result =
-                db.prepare(`
+                await db.prepare(`
 
                     UPDATE bookings
 
@@ -3254,7 +3256,7 @@ app.patch(
     "/api/bookings/archive-completed",
     requireAdmin,
     requireAdminPin,
-    (
+    async (
         req,
         res
     ) => {
@@ -3262,7 +3264,7 @@ app.patch(
         try {
 
             const result =
-                db.prepare(`
+                await db.prepare(`
 
                     UPDATE bookings
 
@@ -3336,7 +3338,7 @@ app.delete(
     "/api/bookings/:bookingId/permanent",
     requireAdmin,
     requireAdminPin,
-    (
+    async (
         req,
         res
     ) => {
@@ -3348,7 +3350,7 @@ app.delete(
 
 
             const booking =
-                db.prepare(`
+                await db.prepare(`
 
                     SELECT *
                     FROM bookings
@@ -3400,6 +3402,7 @@ app.delete(
             }
 
 
+            if (!db.isPostgres) {
             if (
                 booking.receipt_path
             ) {
@@ -3445,8 +3448,10 @@ app.delete(
             }
 
 
+            }
+
             const result =
-                db.prepare(`
+                await db.prepare(`
 
                     DELETE FROM bookings
 
@@ -3456,6 +3461,10 @@ app.delete(
                     bookingId
                 );
 
+
+            if (db.isPostgres && result.changes && booking.receipt_path) {
+                await receiptStorage.remove(path.basename(booking.receipt_path)).catch(error => console.error(error.message));
+            }
 
             if (
                 result.changes ===
@@ -3600,7 +3609,7 @@ app.use(
 
 app.listen(
     PORT,
-    "127.0.0.1",
+    process.env.HOST || (isProduction ? "0.0.0.0" : "127.0.0.1"),
     () => {
 
         console.log(
@@ -3610,3 +3619,10 @@ app.listen(
 
     }
 );
+
+}
+
+start().catch(error => {
+    console.error("QMYY BARBER startup failed:", error.message);
+    process.exit(1);
+});

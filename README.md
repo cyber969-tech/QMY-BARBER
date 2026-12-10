@@ -26,6 +26,14 @@ Masukkan kata laluan admin yang Kimi mahu guna, termasuk kata laluan dari projek
 
 Kelayakan Gmail dan Telegram tidak disertakan. Notifikasi sebenar kekal tidak aktif dalam salinan ini kecuali Kimi mengkonfigurasikannya sendiri. Gunakan butiran rekaan untuk ujian.
 
+## Auto-deploy percuma melalui GitHub, Render dan Supabase
+
+Sediakan projek Supabase Free dan cipta bucket **private** bernama `qmyy-private`. Gunakan connection string **Session pooler** PostgreSQL di `DATABASE_URL`, URL projek di `SUPABASE_URL` dan secret key server di `SUPABASE_STORAGE_KEY`. Masukkan nilai ini terus dalam Render.
+
+Buat Blueprint Render daripada repo GitHub dan pilih branch `main` dengan fail `render.yaml`. Fail ini memilih pelan Free dan deploy setiap kali perubahan dipush ke `main`. Tetapkan `ADMIN_EMAIL`, `ADMIN_PASSWORD` dan `ADMIN_PIN` (sembilan digit). SQLite tempatan kekal berasingan. Deploy pertama mencipta pangkalan data kosong dalam skema `qmyy` di Supabase.
+
+Muat naik gambar bayaran rasmi sebagai `payment-qr.png` di root bucket. Semak halaman bayaran sebelum menerima tempahan sebenar. Bukti pelanggan dan sandaran reset disimpan dalam bucket private.
+
 ## Pilihan auto-deploy berbayar melalui GitHub dan Render
 
 Fail pilihan `render.paid.yaml` menetapkan deploy automatik setiap kali perubahan dipush ke `main` apabila dipilih sebagai laluan fail Blueprint di Render. Selepas deploy selesai, perubahan akan muncul pada URL Render yang sama.
