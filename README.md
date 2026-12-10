@@ -26,9 +26,9 @@ Masukkan kata laluan admin yang Kimi mahu guna, termasuk kata laluan dari projek
 
 Kelayakan Gmail dan Telegram tidak disertakan. Notifikasi sebenar kekal tidak aktif dalam salinan ini kecuali Kimi mengkonfigurasikannya sendiri. Gunakan butiran rekaan untuk ujian.
 
-## Auto-deploy melalui GitHub dan Render
+## Pilihan auto-deploy berbayar melalui GitHub dan Render
 
-Sambungkan repositori GitHub dan branch `main` sebagai Blueprint di Render. Fail `render.yaml` menetapkan deploy automatik setiap kali perubahan dipush ke `main`. Selepas deploy selesai, perubahan akan muncul pada URL Render yang sama.
+Fail pilihan `render.paid.yaml` menetapkan deploy automatik setiap kali perubahan dipush ke `main` apabila dipilih sebagai laluan fail Blueprint di Render. Selepas deploy selesai, perubahan akan muncul pada URL Render yang sama.
 
 Blueprint memilih Render Starter di Singapura dan cakera kekal 1 GB. Cakera menyimpan pangkalan data, bukti bayaran dan sandaran di `/data`. Deploy pertama bermula dengan pangkalan data kosong. Isi `ADMIN_EMAIL`, `ADMIN_PASSWORD` dan `ADMIN_PIN` (sembilan digit) dalam Render. Render menjana `SESSION_SECRET`.
 

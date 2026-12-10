@@ -1,3 +1,4 @@
+# Optional paid deployment. Select this file explicitly when creating a Blueprint.
 services:
   - type: web
     name: qmyy-barber
