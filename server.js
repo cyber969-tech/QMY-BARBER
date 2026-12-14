@@ -6,7 +6,7 @@ const fs = require("fs");
 const { randomInt } = require("node:crypto");
 const multer = require("multer");
 const session = require("express-session");
-const nodemailer = require("nodemailer");
+const createEmailTransport = require("./email-transport");
 
 const {
     Bot
@@ -30,25 +30,10 @@ if (isProduction) app.set("trust proxy", 1);
 
 
 // =====================================================
-// EMAIL - GMAIL
+// EMAIL
 // =====================================================
 
-const transporter = nodemailer.createTransport({
-
-    service:
-        "gmail",
-
-    auth: {
-
-        user:
-            process.env.EMAIL_USER,
-
-        pass:
-            process.env.EMAIL_APP_PASSWORD
-
-    }
-
-});
+const transporter = createEmailTransport();
 
 
 // =====================================================
@@ -144,9 +129,6 @@ async function sendApprovedEmail(
 ) {
 
     await transporter.sendMail({
-
-        from:
-            `"QMYY BARBER" <${process.env.EMAIL_USER}>`,
 
         to:
             booking.email,
@@ -273,9 +255,6 @@ async function sendRejectedEmail(
 ) {
 
     await transporter.sendMail({
-
-        from:
-            `"QMYY BARBER" <${process.env.EMAIL_USER}>`,
 
         to:
             booking.email,
@@ -1817,6 +1796,7 @@ app.get(
 
 app.get(
     "/api/test-email",
+    requireAdmin,
     async (
         req,
         res
@@ -1826,11 +1806,8 @@ app.get(
 
             await transporter.sendMail({
 
-                from:
-                    `"QMYY BARBER" <${process.env.EMAIL_USER}>`,
-
                 to:
-                    process.env.EMAIL_USER,
+                    transporter.testRecipient,
 
                 subject:
                     "QMYY BARBER - Test Email",
@@ -1864,8 +1841,7 @@ app.get(
                         <p style="
                             color:#aaa;
                         ">
-                            Gmail SMTP + Nodemailer telah
-                            berjaya disambungkan.
+                            Sistem berjaya menghantar e-mel ujian.
                         </p>
 
                     </div>

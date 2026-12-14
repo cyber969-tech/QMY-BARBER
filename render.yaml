@@ -26,5 +26,9 @@ services:
         sync: false
       - key: ADMIN_PIN
         sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: BREVO_SENDER_EMAIL
+        sync: false
       - key: SESSION_SECRET
         generateValue: true

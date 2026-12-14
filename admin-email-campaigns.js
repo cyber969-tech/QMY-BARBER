@@ -39,7 +39,7 @@ module.exports = function registerCampaigns(app, requireAdmin, transporter, requ
         if (sending || campaigns.size >= 100) {
             return res.status(409).json({ code: "busy" });
         }
-        if (!process.env.EMAIL_USER) {
+        if (!transporter.configured) {
             return res.status(503).json({ code: "unavailable" });
         }
 
@@ -52,12 +52,9 @@ module.exports = function registerCampaigns(app, requireAdmin, transporter, requ
             for (const address of addresses) {
                 try {
                     const delivery = await transporter.sendMail({
-                        from: { name: "QMYY BARBER", address: process.env.EMAIL_USER },
                         to: { address },
                         subject: subject.trim(),
                         text: message.trim(),
-                        disableFileAccess: true,
-                        disableUrlAccess: true,
                     });
                     if (delivery.accepted?.length) sent.push(address);
                     else failed.push(address);

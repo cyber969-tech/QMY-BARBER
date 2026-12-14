@@ -34,6 +34,14 @@ Buat Blueprint Render daripada repo GitHub dan pilih branch `main` dengan fail `
 
 Muat naik gambar bayaran rasmi sebagai `payment-qr.png` di root bucket. Semak halaman bayaran sebelum menerima tempahan sebenar. Bukti pelanggan dan sandaran reset disimpan dalam bucket private.
 
+## E-mel tempahan di Render Free
+
+1. Di Brevo, sediakan alamat penghantar dan jana API key dengan akses e-mel transaksional.
+2. Di **Render → qmyy-barber → Environment**, simpan API key sebagai `BREVO_API_KEY` dan alamat penghantar yang disahkan sebagai `BREVO_SENDER_EMAIL`. Untuk hantar ujian ke peti masuk lain, tetapkan `EMAIL_USER` kepada alamat ujian itu. Simpan API key dalam tetapan persekitaran.
+3. Selepas deploy, log masuk admin dan buka `/api/test-email` pada domain app. Semak peti masuk ujian dan log transaksional Brevo. Kemudian luluskan satu tempahan ujian menggunakan alamat e-mel yang boleh diperiksa.
+
+Jika `BREVO_API_KEY` ditetapkan, app menggunakan Brevo untuk e-mel ujian, e-mel lulus atau tolak tempahan, dan kempen admin. Untuk localhost tanpa API key Brevo, app menggunakan Gmail SMTP jika `EMAIL_USER` dan `EMAIL_APP_PASSWORD` ditetapkan.
+
 ## Pilihan auto-deploy berbayar melalui GitHub dan Render
 
 Fail pilihan `render.paid.yaml` menetapkan deploy automatik setiap kali perubahan dipush ke `main` apabila dipilih sebagai laluan fail Blueprint di Render. Selepas deploy selesai, perubahan akan muncul pada URL Render yang sama.
