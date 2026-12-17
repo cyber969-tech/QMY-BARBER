@@ -284,11 +284,17 @@
 
         }
 
+        .barber-option:has(:disabled) { cursor:not-allowed; position:relative }
+        .barber-option input:disabled + .barber-choice { opacity:.45; filter:grayscale(1) }
+        .barber-option.off::after {
+            content:"OFF"; position:absolute; top:8px; left:8px; background:#171511;
+            color:#ffda90; font:bold 13px sans-serif; padding:6px 10px; border-radius:6px;
+        }
     </style>
 
     <link rel="stylesheet" href="/qmyy-premium.css?v=3">
     <link rel="stylesheet" href="/qmyy-refinement.css?v=6">
-    <script src="/qmyy-language.js?v=3"></script>
+    <script src="/qmyy-language.js?v=10"></script>
     <script defer src="/qmyy-premium.js?v=3"></script>
     <script defer src="/qmyy-music.js?v=1"></script>
 </head>
@@ -479,7 +485,7 @@
 
 
             <!-- =================================
-                 02 BARBER
+                 02 DATE
             ================================= -->
 
             <div class="form-section">
@@ -487,6 +493,41 @@
 
                 <div class="form-number">
                     02
+                </div>
+
+
+                <div class="form-content">
+
+
+                    <label>
+                        SELECT DATE
+                    </label>
+
+
+                    <input
+                        type="date"
+                        id="bookingDate"
+                        name="booking_date"
+                        required
+                    >
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- =================================
+                 03 BARBER
+            ================================= -->
+
+            <div class="form-section">
+
+
+                <div class="form-number">
+                    03
                 </div>
 
 
@@ -617,43 +658,8 @@
 
                     <div
                         class="selected-barber"
-                        id="selectedBarber"
+                        id="selectedBarber" role="status"
                     ></div>
-
-
-                </div>
-
-
-            </div>
-
-
-
-            <!-- =================================
-                 03 DATE
-            ================================= -->
-
-            <div class="form-section">
-
-
-                <div class="form-number">
-                    03
-                </div>
-
-
-                <div class="form-content">
-
-
-                    <label>
-                        SELECT DATE
-                    </label>
-
-
-                    <input
-                        type="date"
-                        id="bookingDate"
-                        name="booking_date"
-                        required
-                    >
 
 
                 </div>
@@ -1231,7 +1237,46 @@
            LOAD AVAILABILITY
         ========================================= */
 
+        let requestId = 0;
+        function setOff(input, off) {
+            input.disabled = off;
+            input.closest("label").classList.toggle("off", off);
+            if (off) input.checked = false;
+        }
+
+        async function refreshBarbers() {
+            const id = ++requestId;
+            const date = bookingDate.value;
+            resetTimeSlots();
+            selectedBarber.textContent = "";
+            barberInputs.forEach(input => {
+                setOff(input, false);
+                input.disabled = true;
+            });
+            if (!date) {
+                selectedBarber.textContent = "Choose a date to see available barbers.";
+                return;
+            }
+            selectedBarber.textContent = "Checking availability...";
+            try {
+                const response = await fetch("/api/barber-days?date=" + encodeURIComponent(date));
+                if (!response.ok) throw new Error();
+                const { off } = await response.json();
+                if (id !== requestId) return;
+                const previous = getSelectedBarber();
+                barberInputs.forEach(input => setOff(input, off.includes(input.value)));
+                selectedBarber.textContent = Array.from(barberInputs).every(input => input.disabled)
+                    ? "All barbers are off. Please choose another date."
+                    : off.includes(previous) ? "Your barber is off. Please select another barber."
+                    : previous ? previous + " selected" : "";
+                await loadAvailability();
+            } catch {
+                if (id === requestId) selectedBarber.textContent = "Unable to check availability. Please reselect the date.";
+            }
+        }
+
         async function loadAvailability() {
+            const id = ++requestId;
 
 
             const barber =
@@ -1317,6 +1362,8 @@
 
 
 
+                if (id !== requestId) return;
+                if (result.off) return refreshBarbers();
                 const bookedTimes =
                     Array.isArray(
                         result.bookedTimes
@@ -1377,6 +1424,7 @@
             ) {
 
 
+                if (id !== requestId) return;
                 console.error(
                     "Availability error:",
                     error
@@ -1475,19 +1523,6 @@
            DATE CHANGE
         ========================================= */
 
-        bookingDate.addEventListener(
-            "change",
-            function () {
-
-
-                loadAvailability();
-
-
-            }
-        );
-
-
-
         /* =========================================
            PREVENT INVALID DATE
         ========================================= */
@@ -1512,10 +1547,8 @@
                         "";
 
 
-                    resetTimeSlots();
-
-
                 }
+                refreshBarbers();
 
 
             }
@@ -1669,6 +1702,10 @@
 
 
 
+                    if (checkResult.off) {
+                        await refreshBarbers();
+                        throw new Error("Barber cuti. Sila pilih barber atau tarikh lain.");
+                    }
                     const bookedTimes =
                         Array.isArray(
                             checkResult.bookedTimes
@@ -1833,6 +1870,7 @@
                     ) {
 
 
+                        if (response.status === 409) await refreshBarbers();
                         throw new Error(
 
                             result.message ||
@@ -1914,7 +1952,10 @@
            INITIAL STATE
         ========================================= */
 
-        resetTimeSlots();
+        refreshBarbers();
+        window.addEventListener("pageshow", event => {
+            if (event.persisted) refreshBarbers();
+        });
 
 
     </script>

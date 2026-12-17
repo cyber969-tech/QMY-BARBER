@@ -1412,6 +1412,7 @@ function requireAdmin(
 
 
 const requireAdminPin = require("./admin-pin")(path.join(dataDir, ".env.admin-pin.json"));
+const barberDays = await require("./barber-days")(app, db, requireAdmin, requireAdminPin);
 const receiptStorage = require("./receipt-storage")(uploadsDir, db.isPostgres);
 const adminSales = await require("./admin-sales")(app, { db, requireAdmin, requireAdminPin });
 require("./admin-email-campaigns")(app, requireAdmin, transporter, requireAdminPin);
@@ -2038,6 +2039,9 @@ app.post(
                 );
 
 
+            if (!barberDays.valid(barber, booking_date)) {
+                return res.status(400).json({ success: false, message: "Invalid barber or date." });
+            }
             const bookingIdInUse = db.prepare(`
                 SELECT 1 FROM bookings WHERE booking_id = ?
                 UNION ALL
@@ -2150,6 +2154,7 @@ if (
 
 
             const createBooking = db.transaction(async () => {
+                if (await barberDays.isOff(barber, booking_date)) return null;
                 await statement.run({
 
                     booking_id:
@@ -2186,7 +2191,11 @@ if (
 
                 return receiptTools.createAccess(bookingId);
             });
-            receiptTools.setAccessCookie(req, res, bookingId, await createBooking());
+            const token = await createBooking();
+            if (!token) return res.status(409).json({
+                success: false, message: "Barber cuti pada tarikh ini. Sila pilih barber atau tarikh lain."
+            });
+            receiptTools.setAccessCookie(req, res, bookingId, token);
 
             return res.status(
                 201
@@ -2355,6 +2364,7 @@ app.get(
                 booking_date:
                     booking_date,
 
+                off: await barberDays.isOff(barber, booking_date),
                 bookedTimes:
                     bookedTimes
 

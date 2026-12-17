@@ -2,6 +2,15 @@
     "use strict";
 
     const phrases = [
+  ["Choose a date to see available barbers.", "Pilih tarikh untuk lihat barber yang bertugas."],
+  ["Your barber is off. Please select another barber.", "Barber pilihan anda cuti. Sila pilih barber lain."],
+  ["All barbers are off. Please choose another date.", "Semua barber cuti. Sila pilih tarikh lain."],
+  ["Unable to check availability. Please reselect the date.", "Semakan gagal. Sila pilih semula tarikh."],
+  ["BARBER DAYS OFF", "CUTI BARBER"],
+  ["Block new bookings for a full day. Existing bookings stay active.", "Sekat tempahan baharu sepanjang hari. Tempahan sedia ada kekal aktif."],
+  ["Set off", "Tetapkan cuti"],
+  ["Reopen", "Buka semula"],
+  ["No upcoming days off.", "Tiada cuti dijadualkan."],
   [
     "A barber experience focused on style, precision and comfort.",
     "Pengalaman gunting rambut yang mengutamakan gaya, ketelitian dan keselesaan."

@@ -777,16 +777,27 @@
             margin-bottom: 10px;
         }
 
+        #dayForm, #dayList > div {
+            display:flex; flex-wrap:wrap; gap:14px; align-items:center; padding:14px 0;
+        }
+        #dayList > div { justify-content:space-between; border-top:1px solid #39332a }
+        #daysOff :is(button,input,select) {
+            width:auto; margin:4px; padding:10px 14px; border-radius:8px;
+            background:#151515; color:white; border:1px solid #80673d; color-scheme:dark;
+        }
+        #daysOff button { background:#e1bd79; color:#151515; cursor:pointer; font-weight:700 }
+        #daysOff [role=status] { color:#e1bd79 }
     </style>
 
     <link rel="stylesheet" href="/qmyy-premium.css?v=3">
     <link rel="stylesheet" href="/qmyy-refinement.css?v=8">
-    <script src="/qmyy-language.js?v=8"></script>
+    <script src="/qmyy-language.js?v=10"></script>
     <script defer src="/qmyy-premium.js?v=3"></script>
     <script defer src="/qmyy-campaign.js?v=6"></script>
     <script defer src="/qmyy-jsqr.js?v=1.4.0"></script>
     <script defer src="/qmyy-qr-scanner.js?v=7"></script>
     <script defer src="/qmyy-admin-arrival.js?v=6"></script>
+    <script defer src="/barber-days.js"></script>
     <script defer src="/qmyy-data-reset.js?v=8"></script>
     <script defer src="/qmyy-booking-verify.js?v=7"></script>
 </head>
@@ -1119,6 +1130,18 @@
 </section>
 
 
+
+<section class="dashboard-section chart-box" id="daysOff">
+    <h3>BARBER DAYS OFF</h3>
+    <p>Block new bookings for a full day. Existing bookings stay active.</p>
+    <form id="dayForm">
+        <label>Barber <select name="barber" required></select></label>
+        <label>Date <input type="date" name="day" required></label>
+        <button disabled>Set off</button>
+    </form>
+    <p role="status"></p>
+    <div id="dayList"></div>
+</section>
 
 <!-- =====================================================
      PENDING APPROVAL
