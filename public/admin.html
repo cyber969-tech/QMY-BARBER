@@ -788,11 +788,28 @@
         }
         #daysOff button { background:#e1bd79; color:#151515; cursor:pointer; font-weight:700 }
         #daysOff [role=status] { color:#e1bd79 }
+        #orderAudio { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin-top:18px }
+        #orderAudio button, #orderNotice button {
+            background:#1c1914; color:#f6d992; border:1px solid #92743b;
+            border-radius:9px; padding:10px 15px; cursor:pointer; font:inherit;
+        }
+        #orderAudio button[aria-pressed=true] { background:#ebcd90; color:#181410 }
+        #orderNotice {
+            position:fixed; z-index:1100; right:16px; top:max(16px, env(safe-area-inset-top));
+            width:min(380px, calc(100vw - 32px)); padding:18px; border:1px solid #d5aa58;
+            background:#161410; color:white; border-radius:15px; box-shadow:0 12px 44px #0009;
+        }
+        #orderNotice strong { display:block; color:#f6d992; margin:4px 44px 10px 0 }
+        #orderNotice p { line-height:1.5; overflow-wrap:anywhere; margin-bottom:12px }
+        #orderNotice button { position:absolute; right:10px; top:10px; padding:6px 12px }
+        #orderNotice a { color:#f6d992; text-decoration:underline }
+        .pending-card { scroll-margin-top:100px }
+        .pending-card:target { outline:2px solid #edc575 }
     </style>
 
     <link rel="stylesheet" href="/qmyy-premium.css?v=3">
     <link rel="stylesheet" href="/qmyy-refinement.css?v=8">
-    <script src="/qmyy-language.js?v=11"></script>
+    <script src="/qmyy-language.js?v=12"></script>
     <script defer src="/qmyy-backup.js"></script>
     <script defer src="/qmyy-premium.js?v=3"></script>
     <script defer src="/qmyy-campaign.js?v=6"></script>
@@ -905,6 +922,11 @@
     </p>
     <a class="gold-btn campaign-jump" href="#verify-booking">Verify a booking</a>
     <a class="gold-btn campaign-jump" href="#email-campaign">Email campaigns</a>
+    <div id="orderAudio">
+        <button type="button" id="orderToggle" aria-pressed="false">Enable alerts</button>
+        <button type="button" id="orderTest">Test sound</button>
+    </div>
+    <p id="orderHint" role="status"></p>
 
 </section>
 
@@ -1533,6 +1555,13 @@
 
 
 
+<aside id="orderNotice" role="status" aria-live="polite" hidden>
+    <button type="button" aria-label="Close">×</button>
+    <strong></strong>
+    <p></p>
+    <a href="#pendingList">View booking</a>
+</aside>
+<script src="/qmyy-order-alerts.js?v=1"></script>
 <script>
 
 
@@ -1541,6 +1570,8 @@
 ===================================================== */
 
 let allBookings = [];
+let bookingRequest = 0;
+let lastRendered = 0;
 
 
 
@@ -1625,6 +1656,7 @@ async function logoutAdmin() {
 ===================================================== */
 
 async function loadBookings() {
+    const request = ++bookingRequest;
 
     try {
 
@@ -1637,7 +1669,8 @@ async function loadBookings() {
         const result =
             await response.json();
 
-
+        if (request < lastRendered) return;
+        lastRendered = request;
         if (
             !response.ok ||
             !result.success
@@ -1673,6 +1706,7 @@ async function loadBookings() {
 
     } catch (error) {
 
+        if (request < lastRendered) return;
         console.error(error);
 
 
@@ -2005,7 +2039,7 @@ function renderPending() {
         pending.map(
             booking => `
 
-                <div class="pending-card">
+                <div class="pending-card" id="pending-${escapeHtml(booking.booking_id)}">
 
                     <div class="pending-main">
 

@@ -2,6 +2,15 @@
     "use strict";
 
     const phrases = [
+  ["Enable alerts", "Aktifkan bunyi notifikasi"],
+  ["Alerts on", "Bunyi notifikasi aktif"],
+  ["Alerts muted", "Bunyi notifikasi dimatikan"],
+  ["Test sound", "Uji bunyi"],
+  ["View booking", "Lihat tempahan"],
+  ["New booking", "Tempahan baharu"],
+  ["Payment proof received", "Bukti bayaran diterima"],
+  ["Tap to enable booking sounds.", "Tekan untuk aktifkan bunyi tempahan."],
+  ["Unable to play sound. Try again.", "Bunyi tidak dapat dimainkan. Cuba lagi."],
   ["Save your booking QR", "Simpan QR tempahan anda"],
   ["Download a PDF or image before continuing. Show the QR at the shop after approval.", "Muat turun PDF atau gambar sebelum teruskan. Tunjukkan QR di kedai selepas tempahan diluluskan."],
   ["I saved my QR", "Saya dah simpan QR"],

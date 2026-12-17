@@ -1412,6 +1412,27 @@ function requireAdmin(
 
 
 const requireAdminPin = require("./admin-pin")(path.join(dataDir, ".env.admin-pin.json"));
+// Send only a refresh signal. Booking details still require a fresh admin session.
+const dashboards = new Set();
+app.get("/api/admin/booking-events", requireAdmin, (req, res) => {
+    res.set({
+        "Content-Type": "text/event-stream",
+        "Cache-Control": "no-store, no-transform",
+        "X-Accel-Buffering": "no"
+    });
+    res.write("retry: 5000\n\n");
+    dashboards.add(res);
+    const heartbeat = setInterval(() => res.write(": ping\n\n"), 20000);
+    const renew = setTimeout(() => res.end(), 300000);
+    res.on("close", () => {
+        clearInterval(heartbeat);
+        clearTimeout(renew);
+        dashboards.delete(res);
+    });
+});
+function notifyDashboards() {
+    for (const dashboard of dashboards) dashboard.write("data: refresh\n\n");
+}
 const barberDays = await require("./barber-days")(app, db, requireAdmin, requireAdminPin);
 const receiptStorage = require("./receipt-storage")(uploadsDir, db.isPostgres);
 const adminSales = await require("./admin-sales")(app, { db, requireAdmin, requireAdminPin });
@@ -2197,6 +2218,7 @@ if (
                 success: false, message: "Barber cuti pada tarikh ini. Sila pilih barber atau tarikh lain."
             });
             receiptTools.setAccessCookie(req, res, bookingId, token);
+            notifyDashboards();
 
             return res.status(
                 201
@@ -2608,6 +2630,7 @@ app.post(
 
             if (!change.changes) throw new Error("Booking no longer exists.");
             saved = true;
+            notifyDashboards();
 
             // =========================================
             // TELEGRAM
