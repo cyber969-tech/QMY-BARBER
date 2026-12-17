@@ -110,13 +110,13 @@ module.exports = async function registerBookingReceipts(app, { db, receiptStorag
         const { format, lang } = req.query;
         if (format && !["pdf", "image", "zip", "proof", "qr"].includes(format)) return res.sendStatus(400);
         const proof = await loadReceiptFile(booking, ["pdf", "image", "zip", "proof"].includes(format));
-        if (!format) return res.json({ available: Boolean(proof) });
+        const canShowQr = !booking.archived && ["PENDING", "APPROVED"].includes(booking.status);
+        if (!format) return res.json({ available: Boolean(proof), canShowQr });
         if (!proof) return res.sendStatus(404);
         if (format === "proof") {
             return res.attachment(proof.filename).type("application/octet-stream").send(proof.bytes);
         }
 
-        const canShowQr = !booking.archived && ["PENDING", "APPROVED"].includes(booking.status);
         let scan = null;
         if (canShowQr) {
             if (!await findAccess.get(bookingId)) await createAccess(bookingId);

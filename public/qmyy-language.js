@@ -2,6 +2,14 @@
     "use strict";
 
     const phrases = [
+  ["Save your booking QR", "Simpan QR tempahan anda"],
+  ["Download a PDF or image before continuing. Show the QR at the shop after approval.", "Muat turun PDF atau gambar sebelum teruskan. Tunjukkan QR di kedai selepas tempahan diluluskan."],
+  ["I saved my QR", "Saya dah simpan QR"],
+  ["Save QR only (PNG)", "Simpan QR sahaja (PNG)"],
+  ["Customer backup", "Sandaran data pelanggan"],
+  ["Download all bookings, including archived records, and sales. Payment images are excluded. Store this file privately.", "Muat turun semua tempahan termasuk arkib dan rekod jualan. Gambar bayaran tidak disertakan. Simpan fail ini di tempat selamat."],
+  ["Preparing backup…", "Sedang menyediakan sandaran…"],
+  ["Download started. Check your Downloads folder.", "Muat turun bermula. Semak folder muat turun anda."],
   ["Choose a date to see available barbers.", "Pilih tarikh untuk lihat barber yang bertugas."],
   ["Your barber is off. Please select another barber.", "Barber pilihan anda cuti. Sila pilih barber lain."],
   ["All barbers are off. Please choose another date.", "Semua barber cuti. Sila pilih tarikh lain."],

@@ -646,18 +646,32 @@
 
         }
 
+        #saveQr { max-height: 90vh; overflow: auto; }
+        #saveQr h2 { color: #efd091; }
+        #saveQr p { line-height: 1.5; }
+        #saveQr .qmyy-downloads { margin: 16px 0; padding: 12px; }
+        #saveQr .qmyy-downloads h3, #saveQr .qmyy-downloads > p:first-of-type,
+        #bookingDownloads [hidden] { display: none; }
+        #qrSaved { width: 100%; padding: 13px; border-radius: 8px; cursor: pointer; }
+        #qrSaved:disabled { opacity: .45; cursor: not-allowed; }
     </style>
 
     <link rel="stylesheet" href="/qmyy-premium.css?v=3">
     <link rel="stylesheet" href="/qmyy-refinement.css?v=7">
-    <script src="/qmyy-language.js?v=9"></script>
+    <script src="/qmyy-language.js?v=11"></script>
     <script defer src="/qmyy-premium.js?v=3"></script>
     <script defer src="/qmyy-music.js?v=1"></script>
-    <script defer src="/qmyy-receipt-download.js?v=7"></script>
+    <script defer src="/qmyy-receipt-download.js?v=8"></script>
 </head>
 
 
 <body data-qmyy-page="payment-review">
+    <dialog id="saveQr" class="qmyy-admin-dialog" aria-labelledby="saveQrTitle">
+        <h2 id="saveQrTitle">Save your booking QR</h2>
+        <p>Download a PDF or image before continuing. Show the QR at the shop after approval.</p>
+        <div id="qrOptions"></div>
+        <button type="button" class="gold-button" id="qrSaved" disabled>I saved my QR</button>
+    </dialog>
 
 
     <!-- ==========================================
@@ -957,6 +971,7 @@
     <div>
         <a data-receipt-format="pdf" href="#">Download PDF</a>
         <a data-receipt-format="image" href="#">Download image</a>
+        <a data-receipt-format="qr" href="#" hidden>Save QR only (PNG)</a>
     </div>
     <p id="receiptDownloadStatus" role="status"></p>
 </section>

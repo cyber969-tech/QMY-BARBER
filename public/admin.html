@@ -792,7 +792,8 @@
 
     <link rel="stylesheet" href="/qmyy-premium.css?v=3">
     <link rel="stylesheet" href="/qmyy-refinement.css?v=8">
-    <script src="/qmyy-language.js?v=10"></script>
+    <script src="/qmyy-language.js?v=11"></script>
+    <script defer src="/qmyy-backup.js"></script>
     <script defer src="/qmyy-premium.js?v=3"></script>
     <script defer src="/qmyy-campaign.js?v=6"></script>
     <script defer src="/qmyy-jsqr.js?v=1.4.0"></script>
@@ -1386,6 +1387,15 @@
             <tbody id="dailySalesRows"></tbody>
         </table>
     </div>
+</section>
+
+<section class="dashboard-section qmyy-sales" aria-labelledby="backupHeading">
+    <div class="section-heading"><div>
+        <h2 id="backupHeading">Customer backup</h2>
+        <p>Download all bookings, including archived records, and sales. Payment images are excluded. Store this file privately.</p>
+    </div></div>
+    <button type="button" class="action-btn gold-btn" id="backupExcel">Backup Excel (.xlsx)</button>
+    <p role="status" id="backupStatus"></p>
 </section>
 
 <section class="dashboard-section qmyy-data-reset" aria-labelledby="dataResetHeading">

@@ -1415,6 +1415,7 @@ const requireAdminPin = require("./admin-pin")(path.join(dataDir, ".env.admin-pi
 const barberDays = await require("./barber-days")(app, db, requireAdmin, requireAdminPin);
 const receiptStorage = require("./receipt-storage")(uploadsDir, db.isPostgres);
 const adminSales = await require("./admin-sales")(app, { db, requireAdmin, requireAdminPin });
+require("./admin-backup")(app, db, requireAdmin, requireAdminPin);
 require("./admin-email-campaigns")(app, requireAdmin, transporter, requireAdminPin);
 const receiptTools = await require("./booking-receipts")(app, { db, receiptStorage, requireAdmin, checkedInAt: adminSales.checkedInAt });
 require("./admin-data-reset")(app, {
