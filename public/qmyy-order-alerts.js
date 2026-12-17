@@ -22,34 +22,53 @@
         hint.textContent = muted || on ? "" : "Tap to enable booking sounds.";
     }
 
-    // A soft bell attack, rising major chord and a quiet delayed echo.
+    function tone(hz, time, gain, duration, attack = .012) {
+        const note = audio.createOscillator();
+        const envelope = audio.createGain();
+        note.frequency.value = hz;
+        envelope.gain.setValueAtTime(0, time);
+        envelope.gain.linearRampToValueAtTime(gain, time + attack);
+        envelope.gain.exponentialRampToValueAtTime(.0001, time + duration);
+        note.connect(envelope).connect(audio.destination);
+        note.start(time);
+        note.stop(time + duration + .05);
+    }
+
+    function cashChime(start) {
+        // Two metallic coin strikes followed by a rising register bell.
+        for (const [offset, hz] of [[0, 1568], [.085, 1975.53]]) {
+            tone(hz, start + offset, .095, .19, .002);
+            tone(hz * 1.47, start + offset, .05, .13, .002);
+            tone(hz * 2.32, start + offset, .018, .07, .001);
+        }
+        for (const [offset, hz, duration] of [[.17, 880, .42], [.315, 1318.51, 1.15]]) {
+            const at = start + offset;
+            tone(hz, at, .19, duration, .004);
+            tone(hz * 2.005, at, .048, duration * .55, .003);
+            tone(hz / 2, at, .095, duration, .01);
+            tone(hz, at + .17, .033, duration * .8);
+        }
+    }
+
     function chime(payment) {
-        const notes = payment ? [659.25, 987.77, 1318.51] : [523.25, 659.25, 783.99, 1174.66];
         const start = audio.currentTime + 0.02;
+        if (payment) return cashChime(start);
+        const notes = [523.25, 659.25, 783.99, 1174.66];
         notes.forEach((hz, index) => {
             const at = start + index * 0.115;
             for (const [ratio, gain, delay] of [[1, .17, 0], [2.01, .026, 0], [1, .035, .24]]) {
-                const note = audio.createOscillator();
-                const envelope = audio.createGain();
-                const time = at + delay;
-                note.frequency.value = hz * ratio;
-                envelope.gain.setValueAtTime(0, time);
-                envelope.gain.linearRampToValueAtTime(gain, time + .012);
-                envelope.gain.exponentialRampToValueAtTime(.0001, time + .95);
-                note.connect(envelope).connect(audio.destination);
-                note.start(time);
-                note.stop(time + 1);
+                tone(hz * ratio, at + delay, gain, .95);
             }
         });
     }
 
-    async function unlock(preview) {
+    async function unlock(preview, payment = false) {
         try {
             audio ??= new (window.AudioContext || window.webkitAudioContext)();
             audio.onstatechange = updateSound;
             await audio.resume();
             updateSound();
-            if (preview) chime(false);
+            if (preview) chime(payment);
         } catch {
             hint.textContent = "Unable to play sound. Try again.";
         }
@@ -61,6 +80,7 @@
         updateSound();
     };
     test.onclick = () => unlock(true);
+    document.getElementById("paymentTest").onclick = () => unlock(true, true);
     document.addEventListener("click", event => {
         if (!muted && event.isTrusted && !event.target.closest("#orderAudio") && audio?.state !== "running") {
             void unlock(false);
@@ -101,7 +121,7 @@
             active.add(id);
             if (initialized && incoming) {
                 unread.set(id, { booking, payment });
-                sound = payment;
+                sound = payment || Boolean(sound);
             }
         }
         initialized = true;
